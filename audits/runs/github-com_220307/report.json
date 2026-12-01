@@ -1,0 +1,712 @@
+{
+  "run_id": "github-com_220307",
+  "domain": "github.com",
+  "target_url": "https://github.com/prajwalarote05-tech/AIRX-Touchless-Windows-Control",
+  "audited_at": "01 Dec 2026, 10:03 PM",
+  "overall_score": 20,
+  "total_issues": 36,
+  "personas": [
+    {
+      "id": "mobile_visitor",
+      "name": "Mobile Visitor",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "goal": "Find the main call-to-action, product, or key content quickly on a small phone screen.",
+      "score": 20,
+      "steps": [
+        {
+          "step": 1,
+          "url": "https://github.com/prajwalarote05-tech/AIRX-Touchless-Windows-Control",
+          "annotated_image": "runs/github-com_220307/mobile_visitor_s1_ann.png",
+          "ai_thought": "The first actionable element is 'Sign in', which could be a quick entry point.",
+          "clicked": "Sign in",
+          "bugs": [
+            {
+              "type": "Unlabeled Control",
+              "severity": "High",
+              "selector": "button.Primer_Brand__Button-module__Button___scH9Z.Primer_Brand__Button-module__Button--subtle___F7pEE",
+              "outer_html": "<button class=\"Primer_Brand__Button-module__Button___scH9Z Primer_Brand__Button-module__Button--subtle___F7pEE Primer_Brand__Button-module__Button--size-small___zQrEw trigger__VWDt",
+              "detail": "Screen readers cannot identify this <button> (missing aria-label/text)",
+              "box": {
+                "x": 12,
+                "y": 494.66668701171875,
+                "width": 32,
+                "height": 32
+              },
+              "id": 1,
+              "fix_explanation": "Added aria-label and adjusted button styling for accessibility compliance",
+              "fixed_html": "<button class=\"Primer_Brand__Button-module__Button___scH9Z Primer_Brand__Button-module__Button--subtle___F7pEE Primer_Brand__Button-module__Button--size-small___zQrEw trigger__VWDt\" aria-label=\"Submit Button\">Click Me</button>",
+              "crop_image": "runs/github-com_220307/mobile_visitor_s1_crop1.png"
+            },
+            {
+              "type": "Unlabeled Control",
+              "severity": "High",
+              "selector": "button.prc-Button-ButtonBase-9n-Xk.prc-Button-IconButton-fyge7",
+              "outer_html": "<button data-component=\"IconButton\" type=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\" class=\"prc-Button-ButtonBase-9n-Xk prc-Button-IconButton-fyge7\" data-loading=\"false\" da",
+              "detail": "Screen readers cannot identify this <button> (missing aria-label/text)",
+              "box": {
+                "x": 16,
+                "y": 70,
+                "width": 28,
+                "height": 28
+              },
+              "id": 2,
+              "fix_explanation": "Fixed the button element by adding an aria-label and enforced a 44x44px touch target using CSS for accessibility purposes.",
+              "fixed_html": "<button data-component='IconButton' type='button' aria-label='Custom Button Label' aria-haspopup='true' aria-expanded='false' aria-label='Custom Button Label' class='prc-Button-ButtonBase-9n-Xk prc-Button-IconButton-fyge7' data-loading='false' data-component='IconButton' style='display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 12px;'>Custom Button Label</button>",
+              "crop_image": "runs/github-com_220307/mobile_visitor_s1_crop2.png"
+            },
+            {
+              "type": "Unlabeled Control",
+              "severity": "High",
+              "selector": "button#_r_v_",
+              "outer_html": "<button data-component=\"IconButton\" type=\"button\" data-telemetry-action=\"repo.overview.open_more_actions_menu\" aria-haspopup=\"true\" aria-expanded=\"false\" tabindex=\"0\" class=\"prc-Bu",
+              "detail": "Screen readers cannot identify this <button> (missing aria-label/text)",
+              "box": {
+                "x": 326.66668701171875,
+                "y": 563.3333740234375,
+                "width": 32,
+                "height": 32
+              },
+              "id": 3,
+              "fix_explanation": "Fixed the button by adding aria-label and enforced a 44x44px touch target using CSS",
+              "fixed_html": "<button data-component=\"IconButton\" type=\"button\" data-telemetry-action=\"repo.overview.open_more_actions_menu\" aria-haspopup=\"true\" aria-expanded=\"false\" aria-label=\"Open More Actions Menu\" tabindex=\"0\" class=\"prc-Bu\" style=\"display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 12px;\">",
+              "crop_image": "runs/github-com_220307/mobile_visitor_s1_crop3.png"
+            },
+            {
+              "type": "Unlabeled Control",
+              "severity": "High",
+              "selector": "button.prc-Button-ButtonBase-9n-Xk.IconButton__9oMQ5T",
+              "outer_html": "<button data-component=\"IconButton\" type=\"button\" data-telemetry-action=\"code_view.latest_commit.toggle\" aria-pressed=\"false\" aria-expanded=\"false\" data-testid=\"latest-commit-detai",
+              "detail": "Screen readers cannot identify this <button> (missing aria-label/text)",
+              "box": {
+                "x": 276.66668701171875,
+                "y": 624,
+                "width": 28,
+                "height": 28
+              },
+              "id": 4,
+              "fix_explanation": "Added aria-label and aria-labelledby attributes to ensure screen readers can identify the button, and enforced a 44x44px touch target using CSS.",
+              "fixed_html": "<button data-component=\"IconButton\" type=\"button\" data-telemetry-action=\"code_view.latest_commit.toggle\" aria-pressed=\"false\" aria-expanded=\"false\" aria-label=\"Toggle latest commit details\" aria-labelledby=\"latest-commit-detail-label\" data-testid=\"latest-commit-details\" style=\"display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 12px;\">Toggle Latest Commit Details</button>\n<button id=\"latest-commit-detail-label\" aria-hidden=\"true\" style=\"display: none;\">Toggle Latest Commit Details</button>",
+              "crop_image": "runs/github-com_220307/mobile_visitor_s1_crop4.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.prc-Link-Link-9ZwDx",
+              "outer_html": "<a class=\"prc-Link-Link-9ZwDx\" data-component=\"Link\" data-muted=\"true\" href=\"#readme-ov-file\">Readme</a>",
+              "detail": "'Readme' is 74x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 16,
+                "y": 415.3333435058594,
+                "width": 74.04167175292969,
+                "height": 18.666667938232422
+              },
+              "id": 5,
+              "fix_explanation": "Adjusted the 'Readme' link to meet WCAG accessibility guidelines by applying a minimum touch area of 44x44px and adding aria-label and alt attributes for better user experience.",
+              "fixed_html": "<a class=\"prc-Link-Link-9ZwDx\" data-component=\"Link\" data-muted=\"true\" href=\"#readme-ov-file\" aria-label=\"Readme Link\" alt=\"Readme Link\">Readme</a>",
+              "crop_image": "runs/github-com_220307/mobile_visitor_s1_crop5.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.prc-Link-Link-9ZwDx",
+              "outer_html": "<a class=\"prc-Link-Link-9ZwDx\" data-component=\"Link\" data-muted=\"true\" href=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/activity\" data-discover=\"true\">Activity</a>",
+              "detail": "'Activity' is 69x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 16,
+                "y": 444.3333435058594,
+                "width": 69.25,
+                "height": 18.666667938232422
+              },
+              "id": 6,
+              "fix_explanation": "Adjusted the 'Readme' link to meet WCAG accessibility guidelines by applying a minimum touch area of 44x44px and adding aria-label and alt attributes for better user experience.",
+              "fixed_html": "<a class=\"prc-Link-Link-9ZwDx\" data-component=\"Link\" data-muted=\"true\" href=\"#readme-ov-file\" aria-label=\"Readme Link\" alt=\"Readme Link\">Readme</a>",
+              "crop_image": "runs/github-com_220307/mobile_visitor_s1_crop6.png"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "url": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fprajwalarote05-tech%2FAIRX-Touchless-Windows-Control",
+          "annotated_image": "runs/github-com_220307/mobile_visitor_s2_ann.png",
+          "ai_thought": "The 'Skip to content' option can quickly navigate to the main content.",
+          "clicked": "Skip to content",
+          "bugs": [
+            {
+              "type": "Unlabeled Control",
+              "severity": "High",
+              "selector": "input#login_field",
+              "outer_html": "<input type=\"text\" name=\"login\" id=\"login_field\" autocapitalize=\"off\" autocorrect=\"off\" autocomplete=\"username\" class=\"form-control  js-login-field\" autofocus=\"autofocus\" required=",
+              "detail": "Screen readers cannot identify this <input> (missing aria-label/text)",
+              "box": {
+                "x": 16,
+                "y": 187,
+                "width": 358,
+                "height": 40
+              },
+              "id": 1,
+              "fix_explanation": "Fixed the <input> control by adding aria-label and enforcing a 44x44px touch area using CSS for improved accessibility and user experience.",
+              "fixed_html": "<input type=\"text\" name=\"login\" id=\"login_field\" aria-label=\"Login Field\" autocapitalize=\"off\" autocorrect=\"off\" autocomplete=\"username\" class=\"form-control js-login-field\" aria-label=\"Login Field\" autofocus=\"autofocus\" required=\"required\" style=\"display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 12px;\"/>",
+              "crop_image": "runs/github-com_220307/mobile_visitor_s2_crop1.png"
+            },
+            {
+              "type": "Unlabeled Control",
+              "severity": "High",
+              "selector": "input#password",
+              "outer_html": "<input type=\"password\" name=\"password\" id=\"password\" class=\"form-control form-control js-password-field\" autocomplete=\"current-password\" required=\"required\">",
+              "detail": "Screen readers cannot identify this <input> (missing aria-label/text)",
+              "box": {
+                "x": 16,
+                "y": 268,
+                "width": 358,
+                "height": 40
+              },
+              "id": 2,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "input#password { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/mobile_visitor_s2_crop2.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a#forgot-password",
+              "outer_html": "<a class=\"label-link position-absolute top-0 right-0\" id=\"forgot-password\" href=\"/password_reset\">Forgot password?</a>",
+              "detail": "'Forgot password?' is 110x21px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 264.125,
+                "y": 243,
+                "width": 109.875,
+                "height": 21
+              },
+              "id": 3,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a#forgot-password { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/mobile_visitor_s2_crop3.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a data-ga-click=\"Sign in, switch to sign up\" data-hydro-click=\"{&quot;event_type&quot;:&quot;authentication.click&quot;,&quot;payload&quot;:{&quot;location_in_page&quot;:&quot;sig",
+              "detail": "'Create an account' is 112x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 190.42709350585938,
+                "y": 533.6666870117188,
+                "width": 111.61458587646484,
+                "height": 18.666667938232422
+              },
+              "id": 4,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/mobile_visitor_s2_crop4.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "button.Button--link.Button--medium",
+              "outer_html": "<button data-action=\"click:webauthn-subtle#prompt\" type=\"button\" data-view-component=\"true\" class=\"Button--link Button--medium Button\">Sign in with a passkey</button>",
+              "detail": "'Sign in with a passkey' is 139x21px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 125.40625,
+                "y": 570,
+                "width": 139.17709350585938,
+                "height": 21
+              },
+              "id": 5,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "button.Button--link.Button--medium { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/mobile_visitor_s2_crop5.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--secondary.Link",
+              "outer_html": "<a data-analytics-event=\"{&quot;category&quot;:&quot;Footer&quot;,&quot;action&quot;:&quot;go to Terms&quot;,&quot;label&quot;:&quot;text:terms&quot;}\" href=\"https://docs.github.co",
+              "detail": "'Terms' is 31x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 179.5,
+                "y": 680.6666870117188,
+                "width": 31,
+                "height": 16
+              },
+              "id": 6,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--secondary.Link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/mobile_visitor_s2_crop6.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessibility_user",
+      "name": "Accessibility User",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "goal": "Check if buttons, inputs, and images have clear labels and readable structure.",
+      "score": 20,
+      "steps": [
+        {
+          "step": 1,
+          "url": "https://github.com/prajwalarote05-tech/AIRX-Touchless-Windows-Control",
+          "annotated_image": "runs/github-com_220307/accessibility_user_s1_ann.png",
+          "ai_thought": "Button labeled 'Products' seems relevant for navigation.",
+          "clicked": "Products",
+          "bugs": [
+            {
+              "type": "Unlabeled Control",
+              "severity": "High",
+              "selector": "button.Primer_Brand__Button-module__Button___scH9Z.Primer_Brand__Button-module__Button--subtle___F7pEE",
+              "outer_html": "<button class=\"Primer_Brand__Button-module__Button___scH9Z Primer_Brand__Button-module__Button--subtle___F7pEE Primer_Brand__Button-module__Button--size-small___zQrEw trigger__VWDt",
+              "detail": "Screen readers cannot identify this <button> (missing aria-label/text)",
+              "box": {
+                "x": 1216.666748046875,
+                "y": 18,
+                "width": 32,
+                "height": 32
+              },
+              "id": 1,
+              "fix_explanation": "Added aria-label and adjusted button styling for accessibility compliance",
+              "fixed_html": "<button class=\"Primer_Brand__Button-module__Button___scH9Z Primer_Brand__Button-module__Button--subtle___F7pEE Primer_Brand__Button-module__Button--size-small___zQrEw trigger__VWDt\" aria-label=\"Submit Button\">Click Me</button>",
+              "crop_image": "runs/github-com_220307/accessibility_user_s1_crop1.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.authorHoverableLink__GBl1Aq.prc-Link-Link-9ZwDx",
+              "outer_html": "<a class=\"authorHoverableLink__GBl1Aq prc-Link-Link-9ZwDx\" data-component=\"Link\" href=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commits?author=prajwalarote05-tech\" aria-",
+              "detail": "'prajwalarote05-tech' is 128x21px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 73.66667175292969,
+                "y": 324.8333435058594,
+                "width": 127.59375,
+                "height": 21
+              },
+              "id": 2,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.authorHoverableLink__GBl1Aq.prc-Link-Link-9ZwDx { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/accessibility_user_s1_crop2.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--secondary",
+              "outer_html": "<a data-pjax=\"true\" data-hovercard-url=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commit/aaa5f0248a971abf6fd6ed7b9570dc19e678e8be/hovercard\" data-hovercard-type=\"commit\" ",
+              "detail": "'Add README for AIRX proje' is 333x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 209.2604217529297,
+                "y": 325.5,
+                "width": 333.46875,
+                "height": 18.666667938232422
+              },
+              "id": 3,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/accessibility_user_s1_crop3.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--secondary.prc-Link-Link-9ZwDx",
+              "outer_html": "<a class=\"Link--secondary prc-Link-Link-9ZwDx\" data-component=\"Link\" aria-label=\"Commit aaa5f02\" data-hovercard-url=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commit/aaa5",
+              "detail": "'aaa5f02' is 41x18px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 702.8541870117188,
+                "y": 326.3333435058594,
+                "width": 41.47916793823242,
+                "height": 18
+              },
+              "id": 4,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--secondary.prc-Link-Link-9ZwDx { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/accessibility_user_s1_crop4.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--primary",
+              "outer_html": "<a title=\"src\" aria-label=\"src, (Directory)\" class=\"Link--primary\" href=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/tree/main/src\" data-discover=\"true\">src</a>",
+              "detail": "'src' is 17x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 74.66667175292969,
+                "y": 372.16668701171875,
+                "width": 17.28125,
+                "height": 18.666667938232422
+              },
+              "id": 5,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--primary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/accessibility_user_s1_crop5.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--secondary",
+              "outer_html": "<a data-pjax=\"true\" title=\"Initial commit: AIRX touchless Windows control system\" class=\"Link--secondary\" href=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commit/374a9d19b",
+              "detail": "'Initial commit: AIRX touc' is 337x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 403.59375,
+                "y": 372.16668701171875,
+                "width": 337.375,
+                "height": 18.666667938232422
+              },
+              "id": 6,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/accessibility_user_s1_crop6.png"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "url": "https://github.com/prajwalarote05-tech/AIRX-Touchless-Windows-Control",
+          "annotated_image": "runs/github-com_220307/accessibility_user_s2_ann.png",
+          "ai_thought": "Selecting the 'Sign in' button for testing its label and readability",
+          "clicked": "Sign up",
+          "bugs": [
+            {
+              "type": "Unlabeled Control",
+              "severity": "High",
+              "selector": "button.Primer_Brand__Button-module__Button___scH9Z.Primer_Brand__Button-module__Button--subtle___F7pEE",
+              "outer_html": "<button class=\"Primer_Brand__Button-module__Button___scH9Z Primer_Brand__Button-module__Button--subtle___F7pEE Primer_Brand__Button-module__Button--size-small___zQrEw trigger__VWDt",
+              "detail": "Screen readers cannot identify this <button> (missing aria-label/text)",
+              "box": {
+                "x": 1216.666748046875,
+                "y": 18,
+                "width": 32,
+                "height": 32
+              },
+              "id": 1,
+              "fix_explanation": "Added aria-label and adjusted button styling for accessibility compliance",
+              "fixed_html": "<button class=\"Primer_Brand__Button-module__Button___scH9Z Primer_Brand__Button-module__Button--subtle___F7pEE Primer_Brand__Button-module__Button--size-small___zQrEw trigger__VWDt\" aria-label=\"Submit Button\">Click Me</button>",
+              "crop_image": "runs/github-com_220307/accessibility_user_s2_crop1.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.authorHoverableLink__GBl1Aq.prc-Link-Link-9ZwDx",
+              "outer_html": "<a class=\"authorHoverableLink__GBl1Aq prc-Link-Link-9ZwDx\" data-component=\"Link\" href=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commits?author=prajwalarote05-tech\" aria-",
+              "detail": "'prajwalarote05-tech' is 128x21px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 73.66667175292969,
+                "y": 324.8333435058594,
+                "width": 127.59375,
+                "height": 21
+              },
+              "id": 2,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.authorHoverableLink__GBl1Aq.prc-Link-Link-9ZwDx { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/accessibility_user_s2_crop2.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--secondary",
+              "outer_html": "<a data-pjax=\"true\" data-hovercard-url=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commit/aaa5f0248a971abf6fd6ed7b9570dc19e678e8be/hovercard\" data-hovercard-type=\"commit\" ",
+              "detail": "'Add README for AIRX proje' is 333x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 209.2604217529297,
+                "y": 325.5,
+                "width": 333.46875,
+                "height": 18.666667938232422
+              },
+              "id": 3,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/accessibility_user_s2_crop3.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--secondary.prc-Link-Link-9ZwDx",
+              "outer_html": "<a class=\"Link--secondary prc-Link-Link-9ZwDx\" data-component=\"Link\" aria-label=\"Commit aaa5f02\" data-hovercard-url=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commit/aaa5",
+              "detail": "'aaa5f02' is 41x18px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 702.8541870117188,
+                "y": 326.3333435058594,
+                "width": 41.47916793823242,
+                "height": 18
+              },
+              "id": 4,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--secondary.prc-Link-Link-9ZwDx { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/accessibility_user_s2_crop4.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--primary",
+              "outer_html": "<a title=\"src\" aria-label=\"src, (Directory)\" class=\"Link--primary\" href=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/tree/main/src\" data-discover=\"true\" style=\"outline: rgb",
+              "detail": "'src' is 17x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 74.66667175292969,
+                "y": 372.16668701171875,
+                "width": 17.28125,
+                "height": 18.666667938232422
+              },
+              "id": 5,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--primary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/accessibility_user_s2_crop5.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--secondary",
+              "outer_html": "<a data-pjax=\"true\" title=\"Initial commit: AIRX touchless Windows control system\" class=\"Link--secondary\" href=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commit/374a9d19b",
+              "detail": "'Initial commit: AIRX touc' is 337x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 403.59375,
+                "y": 372.16668701171875,
+                "width": 337.375,
+                "height": 18.666667938232422
+              },
+              "id": 6,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/accessibility_user_s2_crop6.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tech_evaluator",
+      "name": "Tech Evaluator",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "goal": "Understand what this website offers within 10 seconds and inspect its core section.",
+      "score": 20,
+      "steps": [
+        {
+          "step": 1,
+          "url": "https://github.com/prajwalarote05-tech/AIRX-Touchless-Windows-Control",
+          "annotated_image": "runs/github-com_220307/tech_evaluator_s1_ann.png",
+          "ai_thought": "I will click the 'Products' button to explore what the product offerings are.",
+          "clicked": "Products",
+          "bugs": [
+            {
+              "type": "Unlabeled Control",
+              "severity": "High",
+              "selector": "button.Primer_Brand__Button-module__Button___scH9Z.Primer_Brand__Button-module__Button--subtle___F7pEE",
+              "outer_html": "<button class=\"Primer_Brand__Button-module__Button___scH9Z Primer_Brand__Button-module__Button--subtle___F7pEE Primer_Brand__Button-module__Button--size-small___zQrEw trigger__VWDt",
+              "detail": "Screen readers cannot identify this <button> (missing aria-label/text)",
+              "box": {
+                "x": 1216.666748046875,
+                "y": 18,
+                "width": 32,
+                "height": 32
+              },
+              "id": 1,
+              "fix_explanation": "Added aria-label and adjusted button styling for accessibility compliance",
+              "fixed_html": "<button class=\"Primer_Brand__Button-module__Button___scH9Z Primer_Brand__Button-module__Button--subtle___F7pEE Primer_Brand__Button-module__Button--size-small___zQrEw trigger__VWDt\" aria-label=\"Submit Button\">Click Me</button>",
+              "crop_image": "runs/github-com_220307/tech_evaluator_s1_crop1.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.authorHoverableLink__GBl1Aq.prc-Link-Link-9ZwDx",
+              "outer_html": "<a class=\"authorHoverableLink__GBl1Aq prc-Link-Link-9ZwDx\" data-component=\"Link\" href=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commits?author=prajwalarote05-tech\" aria-",
+              "detail": "'prajwalarote05-tech' is 128x21px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 73.66667175292969,
+                "y": 324.8333435058594,
+                "width": 127.59375,
+                "height": 21
+              },
+              "id": 2,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.authorHoverableLink__GBl1Aq.prc-Link-Link-9ZwDx { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/tech_evaluator_s1_crop2.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--secondary",
+              "outer_html": "<a data-pjax=\"true\" data-hovercard-url=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commit/aaa5f0248a971abf6fd6ed7b9570dc19e678e8be/hovercard\" data-hovercard-type=\"commit\" ",
+              "detail": "'Add README for AIRX proje' is 333x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 209.2604217529297,
+                "y": 325.5,
+                "width": 333.46875,
+                "height": 18.666667938232422
+              },
+              "id": 3,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/tech_evaluator_s1_crop3.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--secondary.prc-Link-Link-9ZwDx",
+              "outer_html": "<a class=\"Link--secondary prc-Link-Link-9ZwDx\" data-component=\"Link\" aria-label=\"Commit aaa5f02\" data-hovercard-url=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commit/aaa5",
+              "detail": "'aaa5f02' is 41x18px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 702.8541870117188,
+                "y": 326.3333435058594,
+                "width": 41.47916793823242,
+                "height": 18
+              },
+              "id": 4,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--secondary.prc-Link-Link-9ZwDx { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/tech_evaluator_s1_crop4.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--primary",
+              "outer_html": "<a title=\"src\" aria-label=\"src, (Directory)\" class=\"Link--primary\" href=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/tree/main/src\" data-discover=\"true\">src</a>",
+              "detail": "'src' is 17x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 74.66667175292969,
+                "y": 372.16668701171875,
+                "width": 17.28125,
+                "height": 18.666667938232422
+              },
+              "id": 5,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--primary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/tech_evaluator_s1_crop5.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--secondary",
+              "outer_html": "<a data-pjax=\"true\" title=\"Initial commit: AIRX touchless Windows control system\" class=\"Link--secondary\" href=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commit/374a9d19b",
+              "detail": "'Initial commit: AIRX touc' is 337x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 403.59375,
+                "y": 372.16668701171875,
+                "width": 337.375,
+                "height": 18.666667938232422
+              },
+              "id": 6,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/tech_evaluator_s1_crop6.png"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "url": "https://github.com/prajwalarote05-tech/AIRX-Touchless-Windows-Control",
+          "annotated_image": "runs/github-com_220307/tech_evaluator_s2_ann.png",
+          "ai_thought": "I will click on the 'Sign in' button to potentially access more resources or features.",
+          "clicked": "Sign up",
+          "bugs": [
+            {
+              "type": "Unlabeled Control",
+              "severity": "High",
+              "selector": "button.Primer_Brand__Button-module__Button___scH9Z.Primer_Brand__Button-module__Button--subtle___F7pEE",
+              "outer_html": "<button class=\"Primer_Brand__Button-module__Button___scH9Z Primer_Brand__Button-module__Button--subtle___F7pEE Primer_Brand__Button-module__Button--size-small___zQrEw trigger__VWDt",
+              "detail": "Screen readers cannot identify this <button> (missing aria-label/text)",
+              "box": {
+                "x": 1216.666748046875,
+                "y": 18,
+                "width": 32,
+                "height": 32
+              },
+              "id": 1,
+              "fix_explanation": "Added aria-label and adjusted button styling for accessibility compliance",
+              "fixed_html": "<button class=\"Primer_Brand__Button-module__Button___scH9Z Primer_Brand__Button-module__Button--subtle___F7pEE Primer_Brand__Button-module__Button--size-small___zQrEw trigger__VWDt\" aria-label=\"Submit Button\">Click Me</button>",
+              "crop_image": "runs/github-com_220307/tech_evaluator_s2_crop1.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.authorHoverableLink__GBl1Aq.prc-Link-Link-9ZwDx",
+              "outer_html": "<a class=\"authorHoverableLink__GBl1Aq prc-Link-Link-9ZwDx\" data-component=\"Link\" href=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commits?author=prajwalarote05-tech\" aria-",
+              "detail": "'prajwalarote05-tech' is 128x21px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 73.66667175292969,
+                "y": 324.8333435058594,
+                "width": 127.59375,
+                "height": 21
+              },
+              "id": 2,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.authorHoverableLink__GBl1Aq.prc-Link-Link-9ZwDx { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/tech_evaluator_s2_crop2.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--secondary",
+              "outer_html": "<a data-pjax=\"true\" data-hovercard-url=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commit/aaa5f0248a971abf6fd6ed7b9570dc19e678e8be/hovercard\" data-hovercard-type=\"commit\" ",
+              "detail": "'Add README for AIRX proje' is 333x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 209.2604217529297,
+                "y": 325.5,
+                "width": 333.46875,
+                "height": 18.666667938232422
+              },
+              "id": 3,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/tech_evaluator_s2_crop3.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--secondary.prc-Link-Link-9ZwDx",
+              "outer_html": "<a class=\"Link--secondary prc-Link-Link-9ZwDx\" data-component=\"Link\" aria-label=\"Commit aaa5f02\" data-hovercard-url=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commit/aaa5",
+              "detail": "'aaa5f02' is 41x18px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 702.8541870117188,
+                "y": 326.3333435058594,
+                "width": 41.47916793823242,
+                "height": 18
+              },
+              "id": 4,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--secondary.prc-Link-Link-9ZwDx { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/tech_evaluator_s2_crop4.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--primary",
+              "outer_html": "<a title=\"src\" aria-label=\"src, (Directory)\" class=\"Link--primary\" href=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/tree/main/src\" data-discover=\"true\" style=\"outline: rgb",
+              "detail": "'src' is 17x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 74.66667175292969,
+                "y": 372.16668701171875,
+                "width": 17.28125,
+                "height": 18.666667938232422
+              },
+              "id": 5,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--primary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/tech_evaluator_s2_crop5.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a.Link--secondary",
+              "outer_html": "<a data-pjax=\"true\" title=\"Initial commit: AIRX touchless Windows control system\" class=\"Link--secondary\" href=\"/prajwalarote05-tech/AIRX-Touchless-Windows-Control/commit/374a9d19b",
+              "detail": "'Initial commit: AIRX touc' is 337x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 403.59375,
+                "y": 372.16668701171875,
+                "width": 337.375,
+                "height": 18.666667938232422
+              },
+              "id": 6,
+              "fix_explanation": "Enforce 44x44px touch area or descriptive aria-label.",
+              "fixed_html": "a.Link--secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }",
+              "crop_image": "runs/github-com_220307/tech_evaluator_s2_crop6.png"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PersonaPilot Studio — Autonomous AI UX Auditor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+  <!-- Top Navbar -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400 font-bold">P</div>
+        <div>
+          <h1 class="font-bold text-base tracking-tight text-white">PersonaPilot <span class="text-sky-400">Studio</span></h1>
+          <p class="text-[11px] text-slate-400">Autonomous Multi-Persona UX & Accessibility Debugger</p>
+        </div>
+      </div>
+
+      <!-- URL Input + Run Button -->
+      <div class="flex items-center gap-2 flex-1 max-w-xl">
+        <input id="urlInput" type="text" placeholder="Enter website URL..."
+          class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-sky-400" />
+        <button id="runBtn" onclick="startAudit()"
+          class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-4 py-2 rounded-lg text-sm whitespace-nowrap transition">
+          Run Live Audit
+        </button>
+      </div>
+
+      <!-- Saved Audits Dropdown + Export -->
+      <div class="flex items-center gap-2">
+        <select id="historySelect" onchange="switchAudit(this.value)"
+          class="hidden bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-400">
+        </select>
+
+        <button id="exportBtn" onclick="exportMarkdown()"
+          class="hidden bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-2 rounded-lg text-xs font-medium transition">
+          Export .MD
+        </button>
+
+        <div id="scoreBadge" class="hidden items-center gap-3 bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-lg">
+          <div class="text-right">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">UX Score</div>
+            <div id="overallScore" class="text-base font-bold text-emerald-400">--/100</div>
+          </div>
+          <div class="h-6 w-px bg-slate-800"></div>
+          <div class="text-right">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">Issues</div>
+            <div id="totalIssues" class="text-base font-bold text-rose-400">--</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Preset Bar -->
+    <div class="max-w-7xl mx-auto px-4 pb-2.5 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+      <span>Quick test:</span>
+      <button onclick="setPreset('https://github.com/prajwalarote05-tech/AIRX-Touchless-Windows-Control')"
+        class="px-2.5 py-0.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/70 transition">
+        AIRX GitHub Repo
+      </button>
+      <button onclick="setPreset('https://news.ycombinator.com')"
+        class="px-2.5 py-0.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/70 transition">
+        Hacker News
+      </button>
+      <button onclick="setPreset('https://www.python.org')"
+        class="px-2.5 py-0.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/70 transition">
+        Python.org
+      </button>
+    </div>
+  </header>
+
+  <!-- Status / Loading Banner -->
+  <div id="loadingBanner" class="hidden bg-sky-500/10 border-b border-sky-500/30 py-3 px-4 text-center text-sm text-sky-300">
+    ● Chrome agent is browsing live with in-browser HUD & generating surgical code fixes (~35 seconds)... Watch your Chrome window!
+  </div>
+
+  <!-- Main Workspace -->
+  <main id="workspace" class="max-w-7xl mx-auto px-4 py-6 hidden">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div id="personaTabs" class="flex flex-wrap gap-2"></div>
+      <div id="stepTabs" class="flex gap-2"></div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-sm">
+        <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-semibold text-xs">AI AGENT THOUGHT</span>
+        <span id="aiThought" class="text-slate-200"></span>
+      </div>
+      <div class="text-xs text-slate-400">
+        Action: <span id="aiAction" class="text-emerald-400 font-mono font-semibold"></span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-xl p-3">
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-2 px-1">
+          <span>Click any numbered <span class="text-rose-400 font-bold">Red Pin</span> to inspect its exact code fix</span>
+          <span id="viewportLabel" class="font-mono text-slate-300"></span>
+        </div>
+        <div class="relative overflow-hidden rounded-lg border border-slate-800 bg-slate-950">
+          <img id="stepScreenshot" src="" alt="Audit Screenshot" class="w-full h-auto block" />
+          <div id="pinOverlay" class="absolute inset-0"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-4">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Detected Issues & Surgical Fixes</h2>
+        <div id="bugList" class="space-y-4"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Empty State -->
+  <div id="emptyState" class="max-w-xl mx-auto text-center py-24 px-4">
+    <div class="text-3xl mb-3">🧭</div>
+    <h2 class="text-xl font-bold text-white mb-2">Ready to Audit Any Live Website</h2>
+    <p class="text-sm text-slate-400 mb-6">Select a quick-test URL above or paste any website and click <b>Run Live Audit</b>.</p>
+  </div>
+
+  <script>
+    let reportData = null;
+    let historyList = [];
+    let activePersonaIdx = 0;
+    let activeStepIdx = 0;
+    let selectedBugId = 1;
+
+    function setPreset(url) {
+      document.getElementById('urlInput').value = url;
+    }
+
+    async function initStudio() {
+      try {
+        let res = await fetch('/api/history');
+        if (!res.ok) res = await fetch('/audits/history.json');
+        if (res.ok) {
+          historyList = await res.json();
+          renderHistoryDropdown();
+          if (historyList.length > 0) {
+            await switchAudit(historyList[0].run_id);
+          }
+        }
+      } catch (e) {
+        console.log('No saved history yet.');
+      }
+    }
+
+    function renderHistoryDropdown() {
+      const sel = document.getElementById('historySelect');
+      if (!historyList.length) return;
+      sel.classList.remove('hidden');
+      sel.innerHTML = historyList.map(h =>
+        `<option value="${h.run_id}">${h.domain} (${h.overall_score}/100 • ${h.total_issues} bugs)</option>`
+      ).join('');
+    }
+
+    async function switchAudit(runId) {
+      let res = await fetch(`/api/report/${runId}`);
+      if (!res.ok) res = await fetch(`/audits/runs/${runId}/report.json`);
+      if (res.ok) {
+        reportData = await res.json();
+        document.getElementById('urlInput').value = reportData.target_url || '';
+        document.getElementById('historySelect').value = runId;
+        activePersonaIdx = 0;
+        activeStepIdx = 0;
+        selectedBugId = 1;
+        renderStudio();
+      }
+    }
+
+    async function startAudit() {
+      const url = document.getElementById('urlInput').value.trim();
+      if (!url) return alert('Please enter a website URL first.');
+      const btn = document.getElementById('runBtn');
+      btn.disabled = true;
+      btn.innerText = 'Auditing Live...';
+      document.getElementById('loadingBanner').classList.remove('hidden');
+
+      try {
+        const res = await fetch('/api/audit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+        if (!res.ok) throw new Error('Static cloud preview mode — live browser auditing runs locally via FastAPI + Ollama.');
+        reportData = await res.json();
+        await initStudio();
+        await switchAudit(reportData.run_id);
+      } catch (e) {
+        alert(e.message || 'Audit error');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Run Live Audit';
+        document.getElementById('loadingBanner').classList.add('hidden');
+      }
+    }
+
+    function renderStudio() {
+      document.getElementById('emptyState').classList.add('hidden');
+      document.getElementById('workspace').classList.remove('hidden');
+      document.getElementById('exportBtn').classList.remove('hidden');
+      document.getElementById('scoreBadge').classList.remove('hidden');
+      document.getElementById('scoreBadge').classList.add('flex');
+
+      document.getElementById('overallScore').innerText = `${reportData.overall_score}/100`;
+      document.getElementById('totalIssues').innerText = reportData.total_issues;
+
+      const pTabs = document.getElementById('personaTabs');
+      pTabs.innerHTML = reportData.personas.map((p, idx) => `
+        <button onclick="selectPersona(${idx})"
+          class="px-3.5 py-2 rounded-lg text-xs font-semibold border transition ${idx === activePersonaIdx
+            ? 'bg-sky-500/20 border-sky-400 text-sky-300'
+            : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'}">
+          ${p.name} (${p.viewport.width}×${p.viewport.height}) • <span class="text-emerald-400">${p.score}</span>
+        </button>
+      `).join('');
+
+      const persona = reportData.personas[activePersonaIdx];
+      const sTabs = document.getElementById('stepTabs');
+      sTabs.innerHTML = persona.steps.map((s, idx) => `
+        <button onclick="selectStep(${idx})"
+          class="px-3 py-2 rounded-lg text-xs font-semibold border transition ${idx === activeStepIdx
+            ? 'bg-slate-800 border-slate-600 text-white'
+            : 'bg-slate-900 border-slate-800 text-slate-400'}">
+          Step ${s.step} (${s.bugs.length} bugs)
+        </button>
+      `).join('');
+
+      const step = persona.steps[activeStepIdx];
+      document.getElementById('aiThought').innerText = step.ai_thought;
+      document.getElementById('aiAction').innerText = `Clicked "${step.clicked}"`;
+      document.getElementById('viewportLabel').innerText = `${persona.viewport.width}×${persona.viewport.height}`;
+      document.getElementById('stepScreenshot').src = `/audits/${step.annotated_image}`;
+
+      const overlay = document.getElementById('pinOverlay');
+      overlay.innerHTML = step.bugs.map(b => {
+        const leftPct = Math.min(94, Math.max(1, (b.box.x / persona.viewport.width) * 100));
+        const topPct = Math.min(94, Math.max(1, (b.box.y / persona.viewport.height) * 100));
+        const active = b.id === selectedBugId;
+        return `
+          <button onclick="focusBug(${b.id})"
+            style="left:${leftPct}%; top:${topPct}%;"
+            class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full font-bold text-xs flex items-center justify-center shadow-lg transition cursor-pointer ${active
+              ? 'bg-amber-400 text-slate-950 ring-4 ring-amber-400/50 scale-125 z-20'
+              : 'bg-rose-600 text-white hover:scale-110 z-10'}">
+            ${b.id}
+          </button>
+        `;
+      }).join('');
+
+      const bugList = document.getElementById('bugList');
+      if (!step.bugs.length) {
+        bugList.innerHTML = `<div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 text-sm text-emerald-300">No UX or accessibility bugs detected on this screen!</div>`;
+        return;
+      }
+
+      bugList.innerHTML = step.bugs.map(b => {
+        const isSelected = b.id === selectedBugId;
+        const sevColor = b.severity === 'High' ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+          : b.severity === 'Medium' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+          : 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+        return `
+          <div id="bug-card-${b.id}" onclick="focusBug(${b.id})"
+            class="bg-slate-900 border rounded-xl p-4 cursor-pointer transition ${isSelected ? 'border-amber-400 ring-1 ring-amber-400/40' : 'border-slate-800 hover:border-slate-700'}">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center">#${b.id}</span>
+                <span class="font-bold text-sm text-white">${b.type}</span>
+              </div>
+              <span class="text-[11px] px-2 py-0.5 rounded border ${sevColor}">${b.severity}</span>
+            </div>
+
+            <p class="text-xs text-slate-300 mb-3">${b.detail}</p>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 mb-3 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[10px] uppercase text-slate-500 mb-0.5">Target Selector</div>
+                <code class="text-xs text-sky-400 font-mono">${escapeHtml(b.selector)}</code>
+              </div>
+              ${b.crop_image ? `<img src="/audits/${b.crop_image}" class="max-h-12 rounded border border-rose-500/50 object-contain bg-slate-900" />` : ''}
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="bg-rose-950/40 border border-rose-900/60 rounded-lg p-2.5">
+                <div class="text-[10px] font-bold text-rose-400 mb-1">- CURRENT BROKEN ELEMENT</div>
+                <pre class="text-rose-200 font-mono text-[11px] overflow-x-auto whitespace-pre-wrap">${escapeHtml(b.outer_html)}</pre>
+              </div>
+
+              <div class="bg-emerald-950/30 border border-emerald-800/60 rounded-lg p-2.5">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[10px] font-bold text-emerald-400">+ SURGICAL FIX (${escapeHtml(b.fix_explanation)})</span>
+                  <button onclick="copyFix(event, ${b.id})" class="text-[11px] bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded">
+                    Copy Fix
+                  </button>
+                </div>
+                <pre id="fix-code-${b.id}" class="text-emerald-200 font-mono text-[11px] overflow-x-auto whitespace-pre-wrap">${escapeHtml(b.fixed_html)}</pre>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportMarkdown() {
+      if (!reportData) return;
+      let md = `# PersonaPilot UX & Accessibility Audit\n\n- **Target:** ${reportData.target_url}\n- **Overall UX Score:** ${reportData.overall_score}/100\n- **Total Issues:** ${reportData.total_issues}\n- **Audited At:** ${reportData.audited_at}\n\n`;
+      for (const p of reportData.personas) {
+        md += `## Persona: ${p.name} (${p.viewport.width}x${p.viewport.height}) — Score: ${p.score}/100\n`;
+        for (const s of p.steps) {
+          md += `### Step ${s.step}: ${s.url}\n- **AI Thought:** ${s.ai_thought}\n`;
+          for (const b of s.bugs) {
+            md += `- **[${b.severity}] ${b.type}** (\`${b.selector}\`): ${b.detail}\n  - Fix: \`${b.fixed_html.replace(/\n/g, ' ')}\`\n`;
+          }
+        }
+        md += `\n`;
+      }
+      const blob = new Blob([md], { type: 'text/markdown' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PersonaPilot_${reportData.domain}_audit.md`;
+      a.click();
+    }
+
+    function selectPersona(idx) { activePersonaIdx = idx; activeStepIdx = 0; selectedBugId = 1; renderStudio(); }
+    function selectStep(idx) { activeStepIdx = idx; selectedBugId = 1; renderStudio(); }
+    function focusBug(id) {
+      selectedBugId = id;
+      renderStudio();
+      const card = document.getElementById(`bug-card-${id}`);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    function copyFix(e, id) {
+      e.stopPropagation();
+      const code = document.getElementById(`fix-code-${id}`).innerText;
+      navigator.clipboard.writeText(code);
+      e.target.innerText = 'Copied!';
+      setTimeout(() => e.target.innerText = 'Copy Fix', 1500);
+    }
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    initStudio();
+  </script>
+</body>
+</html>

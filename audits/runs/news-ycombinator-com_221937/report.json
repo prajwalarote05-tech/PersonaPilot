@@ -1,0 +1,712 @@
+{
+  "run_id": "news-ycombinator-com_221937",
+  "domain": "news.ycombinator.com",
+  "target_url": "https://news.ycombinator.com",
+  "audited_at": "01 Dec 2026, 10:19 PM",
+  "overall_score": 28,
+  "total_issues": 36,
+  "personas": [
+    {
+      "id": "mobile_visitor",
+      "name": "Mobile Visitor",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "goal": "Find the main call-to-action, product, or key content quickly on a small phone screen.",
+      "score": 28,
+      "steps": [
+        {
+          "step": 1,
+          "url": "https://news.ycombinator.com/",
+          "annotated_image": "runs/news-ycombinator-com_221937/mobile_visitor_s1_ann.png",
+          "ai_thought": "Most relevant to the goal of finding the main call-to-action quickly",
+          "clicked": "new",
+          "bugs": [
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"news\">Hacker News</a>",
+              "detail": "'Hacker News' is 110x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 31.33333396911621,
+                "y": 5,
+                "width": 110.27083587646484,
+                "height": 18.666667938232422
+              },
+              "id": 1,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/mobile_visitor_s1_crop1.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"newest\">new</a>",
+              "detail": "'new' is 25x15px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 30.33333396911621,
+                "y": 23.666667938232422,
+                "width": 24.5625,
+                "height": 14.666666984558105
+              },
+              "id": 2,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/mobile_visitor_s1_crop2.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"front\">past</a>",
+              "detail": "'past' is 26x15px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 68.79167175292969,
+                "y": 23.666667938232422,
+                "width": 25.666667938232422,
+                "height": 14.666666984558105
+              },
+              "id": 3,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/mobile_visitor_s1_crop3.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"newcomments\">comments</a>",
+              "detail": "'comments' is 63x15px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 108.35417175292969,
+                "y": 23.666667938232422,
+                "width": 62.60416793823242,
+                "height": 14.666666984558105
+              },
+              "id": 4,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/mobile_visitor_s1_crop4.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"ask\">ask</a>",
+              "detail": "'ask' is 21x15px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 184.8541717529297,
+                "y": 23.666667938232422,
+                "width": 20.5625,
+                "height": 14.666666984558105
+              },
+              "id": 5,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/mobile_visitor_s1_crop5.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"show\">show</a>",
+              "detail": "'show' is 31x15px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 219.3125,
+                "y": 23.666667938232422,
+                "width": 30.95833396911621,
+                "height": 14.666666984558105
+              },
+              "id": 6,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/mobile_visitor_s1_crop6.png"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "url": "https://news.ycombinator.com/newest",
+          "annotated_image": "runs/news-ycombinator-com_221937/mobile_visitor_s2_ann.png",
+          "ai_thought": "Hacker News is a popular tech news site",
+          "clicked": "Hacker News",
+          "bugs": [
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"news\">Hacker News</a>",
+              "detail": "'Hacker News' is 110x19px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 31.33333396911621,
+                "y": 5,
+                "width": 110.27083587646484,
+                "height": 18.666667938232422
+              },
+              "id": 1,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/mobile_visitor_s2_crop1.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"newest\">new</a>",
+              "detail": "'new' is 25x15px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 30.33333396911621,
+                "y": 23.666667938232422,
+                "width": 24.5625,
+                "height": 14.666666984558105
+              },
+              "id": 2,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/mobile_visitor_s2_crop2.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"front\">past</a>",
+              "detail": "'past' is 26x15px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 68.79167175292969,
+                "y": 23.666667938232422,
+                "width": 25.666667938232422,
+                "height": 14.666666984558105
+              },
+              "id": 3,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/mobile_visitor_s2_crop3.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"newcomments\">comments</a>",
+              "detail": "'comments' is 63x15px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 108.35417175292969,
+                "y": 23.666667938232422,
+                "width": 62.60416793823242,
+                "height": 14.666666984558105
+              },
+              "id": 4,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/mobile_visitor_s2_crop4.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"ask\">ask</a>",
+              "detail": "'ask' is 21x15px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 184.8541717529297,
+                "y": 23.666667938232422,
+                "width": 20.5625,
+                "height": 14.666666984558105
+              },
+              "id": 5,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/mobile_visitor_s2_crop5.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"show\">show</a>",
+              "detail": "'show' is 31x15px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 219.3125,
+                "y": 23.666667938232422,
+                "width": 30.95833396911621,
+                "height": 14.666666984558105
+              },
+              "id": 6,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/mobile_visitor_s2_crop6.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessibility_user",
+      "name": "Accessibility User",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "goal": "Check if buttons, inputs, and images have clear labels and readable structure.",
+      "score": 28,
+      "steps": [
+        {
+          "step": 1,
+          "url": "https://news.ycombinator.com/",
+          "annotated_image": "runs/news-ycombinator-com_221937/accessibility_user_s1_ann.png",
+          "ai_thought": "The element is a link to Hacker News",
+          "clicked": "Hacker News",
+          "bugs": [
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"news\">Hacker News</a>",
+              "detail": "'Hacker News' is 98x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 127.97917175292969,
+                "y": 11.666666984558105,
+                "width": 98.02083587646484,
+                "height": 16
+              },
+              "id": 1,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/accessibility_user_s1_crop1.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"newest\">new</a>",
+              "detail": "'new' is 27x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 231,
+                "y": 11.666666984558105,
+                "width": 27.291667938232422,
+                "height": 16
+              },
+              "id": 2,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/accessibility_user_s1_crop2.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"front\">past</a>",
+              "detail": "'past' is 29x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 273.72918701171875,
+                "y": 11.666666984558105,
+                "width": 28.52083396911621,
+                "height": 16
+              },
+              "id": 3,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/accessibility_user_s1_crop3.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"newcomments\">comments</a>",
+              "detail": "'comments' is 70x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 317.6875,
+                "y": 11.666666984558105,
+                "width": 69.5625,
+                "height": 16
+              },
+              "id": 4,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/accessibility_user_s1_crop4.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"ask\">ask</a>",
+              "detail": "'ask' is 23x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 402.6875,
+                "y": 11.666666984558105,
+                "width": 22.854167938232422,
+                "height": 16
+              },
+              "id": 5,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/accessibility_user_s1_crop5.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"show\">show</a>",
+              "detail": "'show' is 34x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 440.97918701171875,
+                "y": 11.666666984558105,
+                "width": 34.395835876464844,
+                "height": 16
+              },
+              "id": 6,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/accessibility_user_s1_crop6.png"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "url": "https://news.ycombinator.com/news",
+          "annotated_image": "runs/news-ycombinator-com_221937/accessibility_user_s2_ann.png",
+          "ai_thought": "The element is a link to Hacker News.",
+          "clicked": "Hacker News",
+          "bugs": [
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"news\">Hacker News</a>",
+              "detail": "'Hacker News' is 98x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 127.97917175292969,
+                "y": 11.666666984558105,
+                "width": 98.02083587646484,
+                "height": 16
+              },
+              "id": 1,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/accessibility_user_s2_crop1.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"newest\">new</a>",
+              "detail": "'new' is 27x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 231,
+                "y": 11.666666984558105,
+                "width": 27.291667938232422,
+                "height": 16
+              },
+              "id": 2,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/accessibility_user_s2_crop2.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"front\">past</a>",
+              "detail": "'past' is 29x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 273.72918701171875,
+                "y": 11.666666984558105,
+                "width": 28.52083396911621,
+                "height": 16
+              },
+              "id": 3,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/accessibility_user_s2_crop3.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"newcomments\">comments</a>",
+              "detail": "'comments' is 70x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 317.6875,
+                "y": 11.666666984558105,
+                "width": 69.5625,
+                "height": 16
+              },
+              "id": 4,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/accessibility_user_s2_crop4.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"ask\">ask</a>",
+              "detail": "'ask' is 23x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 402.6875,
+                "y": 11.666666984558105,
+                "width": 22.854167938232422,
+                "height": 16
+              },
+              "id": 5,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/accessibility_user_s2_crop5.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"show\">show</a>",
+              "detail": "'show' is 34x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 440.97918701171875,
+                "y": 11.666666984558105,
+                "width": 34.395835876464844,
+                "height": 16
+              },
+              "id": 6,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/accessibility_user_s2_crop6.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tech_evaluator",
+      "name": "Tech Evaluator",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "goal": "Understand what this website offers within 10 seconds and inspect its core section.",
+      "score": 28,
+      "steps": [
+        {
+          "step": 1,
+          "url": "https://news.ycombinator.com/",
+          "annotated_image": "runs/news-ycombinator-com_221937/tech_evaluator_s1_ann.png",
+          "ai_thought": "Hacker News",
+          "clicked": "Hacker News",
+          "bugs": [
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"news\">Hacker News</a>",
+              "detail": "'Hacker News' is 98x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 127.97917175292969,
+                "y": 11.666666984558105,
+                "width": 98.02083587646484,
+                "height": 16
+              },
+              "id": 1,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/tech_evaluator_s1_crop1.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"newest\">new</a>",
+              "detail": "'new' is 27x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 231,
+                "y": 11.666666984558105,
+                "width": 27.291667938232422,
+                "height": 16
+              },
+              "id": 2,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/tech_evaluator_s1_crop2.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"front\">past</a>",
+              "detail": "'past' is 29x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 273.72918701171875,
+                "y": 11.666666984558105,
+                "width": 28.52083396911621,
+                "height": 16
+              },
+              "id": 3,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/tech_evaluator_s1_crop3.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"newcomments\">comments</a>",
+              "detail": "'comments' is 70x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 317.6875,
+                "y": 11.666666984558105,
+                "width": 69.5625,
+                "height": 16
+              },
+              "id": 4,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/tech_evaluator_s1_crop4.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"ask\">ask</a>",
+              "detail": "'ask' is 23x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 402.6875,
+                "y": 11.666666984558105,
+                "width": 22.854167938232422,
+                "height": 16
+              },
+              "id": 5,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/tech_evaluator_s1_crop5.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"show\">show</a>",
+              "detail": "'show' is 34x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 440.97918701171875,
+                "y": 11.666666984558105,
+                "width": 34.395835876464844,
+                "height": 16
+              },
+              "id": 6,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/tech_evaluator_s1_crop6.png"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "url": "https://news.ycombinator.com/news",
+          "annotated_image": "runs/news-ycombinator-com_221937/tech_evaluator_s2_ann.png",
+          "ai_thought": "Hacker News homepage",
+          "clicked": "Hacker News",
+          "bugs": [
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"news\">Hacker News</a>",
+              "detail": "'Hacker News' is 98x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 127.97917175292969,
+                "y": 11.666666984558105,
+                "width": 98.02083587646484,
+                "height": 16
+              },
+              "id": 1,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/tech_evaluator_s2_crop1.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"newest\">new</a>",
+              "detail": "'new' is 27x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 231,
+                "y": 11.666666984558105,
+                "width": 27.291667938232422,
+                "height": 16
+              },
+              "id": 2,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/tech_evaluator_s2_crop2.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"front\">past</a>",
+              "detail": "'past' is 29x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 273.72918701171875,
+                "y": 11.666666984558105,
+                "width": 28.52083396911621,
+                "height": 16
+              },
+              "id": 3,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/tech_evaluator_s2_crop3.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"newcomments\">comments</a>",
+              "detail": "'comments' is 70x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 317.6875,
+                "y": 11.666666984558105,
+                "width": 69.5625,
+                "height": 16
+              },
+              "id": 4,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/tech_evaluator_s2_crop4.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"ask\">ask</a>",
+              "detail": "'ask' is 23x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 402.6875,
+                "y": 11.666666984558105,
+                "width": 22.854167938232422,
+                "height": 16
+              },
+              "id": 5,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/tech_evaluator_s2_crop5.png"
+            },
+            {
+              "type": "Tiny Tap Target",
+              "severity": "Medium",
+              "selector": "a",
+              "outer_html": "<a href=\"show\">show</a>",
+              "detail": "'show' is 34x16px (WCAG recommends >= 44x44px)",
+              "box": {
+                "x": 440.97918701171875,
+                "y": 11.666666984558105,
+                "width": 34.395835876464844,
+                "height": 16
+              },
+              "id": 6,
+              "fix_explanation": "Add a class to the anchor tag to ensure it is properly targeted by the selector.",
+              "fixed_html": "<a href=\"news\" class=\"target\">Hacker News</a>",
+              "crop_image": "runs/news-ycombinator-com_221937/tech_evaluator_s2_crop6.png"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
