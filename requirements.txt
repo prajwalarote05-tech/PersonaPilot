@@ -1,5 +1,1 @@
-fastapi
-uvicorn
-playwright
-pillow
-pydantic
+# stdlib only for Vercel serverless
