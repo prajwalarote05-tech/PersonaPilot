@@ -1,1 +1,12 @@
-{}
+{
+  "builds": [
+    { "src": "api/audit.py", "use": "@vercel/python" },
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "audits/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/audit", "dest": "/api/audit.py" },
+    { "src": "/audits/(.*)", "dest": "/audits/$1" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
