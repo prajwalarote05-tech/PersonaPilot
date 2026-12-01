@@ -1,348 +1,482 @@
+@'
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PersonaPilot Studio — Autonomous AI UX Auditor</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-sky-500 selection:text-slate-950">
 
-  <!-- Top Navbar -->
-  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400 font-bold">P</div>
+  <!-- Top Navigation & Control Bar -->
+  <header class="border-b border-slate-800/80 bg-slate-900/70 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <button onclick="resetToHome()" class="flex items-center gap-3 text-left group">
+        <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-sky-400 font-extrabold text-lg group-hover:bg-sky-500/25 transition">P</div>
         <div>
-          <h1 class="font-bold text-base tracking-tight text-white">PersonaPilot <span class="text-sky-400">Studio</span></h1>
-          <p class="text-[11px] text-slate-400">Autonomous Multi-Persona UX & Accessibility Debugger</p>
+          <div class="font-bold text-base tracking-tight text-white">PersonaPilot <span class="text-sky-400">Studio</span></div>
+          <div class="text-[11px] text-slate-400">Autonomous Multi-Persona UX &amp; Accessibility Debugger</div>
         </div>
-      </div>
+      </button>
 
-      <!-- URL Input + Run Button -->
-      <div class="flex items-center gap-2 flex-1 max-w-xl">
-        <input id="urlInput" type="text" placeholder="Enter website URL..."
-          class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-sky-400" />
-        <button id="runBtn" onclick="startAudit()"
-          class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-4 py-2 rounded-lg text-sm whitespace-nowrap transition">
+      <!-- Live Audit Input -->
+      <form onsubmit="handleAuditSubmit(event)" class="flex-1 max-w-xl flex items-center gap-2">
+        <input
+          id="urlInput"
+          type="text"
+          placeholder="Enter website URL (e.g., https://www.python.org)..."
+          class="w-full bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none rounded-xl px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500"
+        />
+        <button
+          id="runBtn"
+          type="submit"
+          class="shrink-0 bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-sm px-4 py-2 rounded-xl transition cursor-pointer"
+        >
           Run Live Audit
         </button>
-      </div>
+      </form>
 
-      <!-- Saved Audits Dropdown + Export -->
+      <!-- Saved Audits Dropdown -->
       <div class="flex items-center gap-2">
-        <select id="historySelect" onchange="switchAudit(this.value)"
-          class="hidden bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-400">
+        <select
+          id="historySelect"
+          onchange="onSelectHistory(this.value)"
+          class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:border-sky-400 focus:outline-none max-w-[230px]"
+        >
+          <option value="">Saved Audits (Select)...</option>
         </select>
-
-        <button id="exportBtn" onclick="exportMarkdown()"
-          class="hidden bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-2 rounded-lg text-xs font-medium transition">
-          Export .MD
-        </button>
-
-        <div id="scoreBadge" class="hidden items-center gap-3 bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-lg">
-          <div class="text-right">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">UX Score</div>
-            <div id="overallScore" class="text-base font-bold text-emerald-400">--/100</div>
-          </div>
-          <div class="h-6 w-px bg-slate-800"></div>
-          <div class="text-right">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">Issues</div>
-            <div id="totalIssues" class="text-base font-bold text-rose-400">--</div>
-          </div>
-        </div>
       </div>
-    </div>
-
-    <!-- Quick Preset Bar -->
-    <div class="max-w-7xl mx-auto px-4 pb-2.5 flex flex-wrap items-center gap-2 text-xs text-slate-400">
-      <span>Quick test:</span>
-      <button onclick="setPreset('https://github.com/prajwalarote05-tech/AIRX-Touchless-Windows-Control')"
-        class="px-2.5 py-0.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/70 transition">
-        AIRX GitHub Repo
-      </button>
-      <button onclick="setPreset('https://news.ycombinator.com')"
-        class="px-2.5 py-0.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/70 transition">
-        Hacker News
-      </button>
-      <button onclick="setPreset('https://www.python.org')"
-        class="px-2.5 py-0.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/70 transition">
-        Python.org
-      </button>
     </div>
   </header>
 
-  <!-- Status / Loading Banner -->
-  <div id="loadingBanner" class="hidden bg-sky-500/10 border-b border-sky-500/30 py-3 px-4 text-center text-sm text-sky-300">
-    ● Chrome agent is browsing live with in-browser HUD & generating surgical code fixes (~35 seconds)... Watch your Chrome window!
+  <!-- Inline Status / Cloud Notice Banner -->
+  <div id="statusBanner" class="hidden max-w-7xl mx-auto px-4 pt-4">
+    <div id="statusBannerInner" class="rounded-xl border px-4 py-3 text-xs flex items-center justify-between gap-3"></div>
   </div>
 
-  <!-- Main Workspace -->
-  <main id="workspace" class="max-w-7xl mx-auto px-4 py-6 hidden">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-      <div id="personaTabs" class="flex flex-wrap gap-2"></div>
-      <div id="stepTabs" class="flex gap-2"></div>
-    </div>
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 py-6">
 
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 mb-5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 text-sm">
-        <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-semibold text-xs">AI AGENT THOUGHT</span>
-        <span id="aiThought" class="text-slate-200"></span>
+    <!-- CLEAN LANDING / EMPTY STATE (Shown by default on load) -->
+    <section id="welcomeState" class="py-12 md:py-20 flex flex-col items-center text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-semibold mb-5">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+        Multi-Persona AI Browser Agent Ready
       </div>
-      <div class="text-xs text-slate-400">
-        Action: <span id="aiAction" class="text-emerald-400 font-mono font-semibold"></span>
-      </div>
-    </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-xl p-3">
-        <div class="flex items-center justify-between text-xs text-slate-400 mb-2 px-1">
-          <span>Click any numbered <span class="text-rose-400 font-bold">Red Pin</span> to inspect its exact code fix</span>
-          <span id="viewportLabel" class="font-mono text-slate-300"></span>
+      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white max-w-2xl">
+        Debug UI &amp; Accessibility Bugs Like Real Users
+      </h1>
+      <p class="text-slate-400 text-sm md:text-base max-w-xl mt-3 leading-relaxed">
+        Enter any URL above to launch autonomous Mobile, Accessibility, and Tech Evaluator personas—complete with live HUD tracking, coordinate-mapped red pins, and surgical HTML/CSS fixes.
+      </p>
+
+      <!-- Quick Action Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8 w-full max-w-2xl text-left">
+        <button onclick="quickLaunch('https://www.python.org')" class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-sky-400/50 transition group">
+          <div class="text-xs font-bold text-sky-400 group-hover:text-sky-300">LIVE AUDIT PRESET</div>
+          <div class="text-sm font-semibold text-white mt-1">Python.org</div>
+          <div class="text-xs text-slate-400 mt-0.5">Run 3-persona live browser scan</div>
+        </button>
+
+        <button onclick="openLatestByKeyword('github')" class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-400/50 transition group">
+          <div class="text-xs font-bold text-emerald-400 group-hover:text-emerald-300">SAVED SHOWCASE</div>
+          <div class="text-sm font-semibold text-white mt-1">AIRX GitHub Repo</div>
+          <div class="text-xs text-slate-400 mt-0.5">Inspect 36 pinned UI &amp; WCAG issues</div>
+        </button>
+
+        <button onclick="openLatestByKeyword('ycombinator')" class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-400/50 transition group">
+          <div class="text-xs font-bold text-amber-400 group-hover:text-amber-300">SAVED SHOWCASE</div>
+          <div class="text-sm font-semibold text-white mt-1">Hacker News</div>
+          <div class="text-xs text-slate-400 mt-0.5">Inspect mobile tap-target patches</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- AUDIT REPORT WORKSPACE (Hidden until an audit is run or selected) -->
+    <section id="reportWorkspace" class="hidden space-y-5">
+
+      <!-- Report Top Summary Bar -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="repDomain" class="text-lg font-bold text-white"></span>
+            <span id="repDate" class="text-xs text-slate-400"></span>
+          </div>
+          <a id="repUrl" href="#" target="_blank" class="text-xs text-sky-400 hover:underline break-all"></a>
         </div>
-        <div class="relative overflow-hidden rounded-lg border border-slate-800 bg-slate-950">
-          <img id="stepScreenshot" src="" alt="Audit Screenshot" class="w-full h-auto block" />
-          <div id="pinOverlay" class="absolute inset-0"></div>
+
+        <div class="flex items-center gap-3">
+          <div class="bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-center">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">UX Score</div>
+            <div id="repScore" class="text-lg font-extrabold text-emerald-400">--/100</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-center">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">Issues</div>
+            <div id="repIssues" class="text-lg font-extrabold text-rose-400">0</div>
+          </div>
+          <button onclick="exportMarkdown()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition">
+            Export .MD
+          </button>
+          <button onclick="resetToHome()" class="bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-semibold px-3 py-2.5 rounded-xl transition">
+            Close
+          </button>
         </div>
       </div>
 
-      <div class="lg:col-span-5 space-y-4">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Detected Issues & Surgical Fixes</h2>
-        <div id="bugList" class="space-y-4"></div>
+      <!-- Persona Tabs & Step Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="personaTabs" class="flex flex-wrap gap-2"></div>
+        <div id="stepTabs" class="flex gap-2"></div>
       </div>
-    </div>
+
+      <!-- AI Thought Bar -->
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-400/30 text-sky-300 font-bold tracking-wide">AI AGENT THOUGHT</span>
+          <span id="aiThought" class="text-slate-200"></span>
+        </div>
+        <div class="text-slate-400">Action: <span id="aiAction" class="text-emerald-400 font-mono"></span></div>
+      </div>
+
+      <!-- Two-Column Visual Pins + Surgical Code Diffs -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: Annotated Viewport with Interactive Red Pins -->
+        <div class="lg:col-span-7 bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+            <span>Click any numbered <strong class="text-rose-400">Red Pin</strong> to inspect its surgical code fix</span>
+            <span id="vpBadge" class="font-mono text-slate-300"></span>
+          </div>
+          <div class="relative rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+            <img id="stepScreenshot" src="" alt="Audited viewport" class="w-full h-auto block select-none" />
+            <div id="pinsLayer" class="absolute inset-0"></div>
+          </div>
+        </div>
+
+        <!-- Right: Surgical Fixes List -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">
+            Detected Issues &amp; Surgical HTML/CSS Patches
+          </div>
+          <div id="bugsList" class="space-y-3 max-h-[780px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Empty State -->
-  <div id="emptyState" class="max-w-xl mx-auto text-center py-24 px-4">
-    <div class="text-3xl mb-3">🧭</div>
-    <h2 class="text-xl font-bold text-white mb-2">Ready to Audit Any Live Website</h2>
-    <p class="text-sm text-slate-400 mb-6">Select a quick-test URL above or paste any website and click <b>Run Live Audit</b>.</p>
-  </div>
-
   <script>
-    let reportData = null;
     let historyList = [];
+    let currentReport = null;
     let activePersonaIdx = 0;
     let activeStepIdx = 0;
-    let selectedBugId = 1;
+    let selectedBugId = null;
 
-    function setPreset(url) {
-      document.getElementById('urlInput').value = url;
+    function showBanner(html, tone = "info") {
+      const banner = document.getElementById("statusBanner");
+      const inner = document.getElementById("statusBannerInner");
+      const styles = {
+        info: "bg-sky-500/10 border-sky-400/40 text-sky-200",
+        warn: "bg-amber-500/10 border-amber-400/40 text-amber-200",
+        error: "bg-rose-500/10 border-rose-400/40 text-rose-200"
+      };
+      inner.className = `rounded-xl border px-4 py-3 text-xs flex items-center justify-between gap-3 ${styles[tone] || styles.info}`;
+      inner.innerHTML = `<div>${html}</div><button onclick="hideBanner()" class="text-slate-400 hover:text-white font-bold px-2">✕</button>`;
+      banner.classList.remove("hidden");
     }
 
-    async function initStudio() {
+    function hideBanner() {
+      document.getElementById("statusBanner").classList.add("hidden");
+    }
+
+    function resetToHome() {
+      currentReport = null;
+      document.getElementById("urlInput").value = "";
+      document.getElementById("historySelect").value = "";
+      document.getElementById("reportWorkspace").classList.add("hidden");
+      document.getElementById("welcomeState").classList.remove("hidden");
+      hideBanner();
+    }
+
+    async function loadHistoryOnly() {
       try {
-        let res = await fetch('/api/history');
-        if (!res.ok) res = await fetch('/audits/history.json');
-        if (res.ok) {
-          historyList = await res.json();
-          renderHistoryDropdown();
-          if (historyList.length > 0) {
-            await switchAudit(historyList[0].run_id);
-          }
-        }
-      } catch (e) {
-        console.log('No saved history yet.');
-      }
-    }
+        let res = await fetch("/api/history");
+        if (!res.ok) res = await fetch("audits/history.json");
+        if (!res.ok) return;
+        historyList = await res.json();
 
-    function renderHistoryDropdown() {
-      const sel = document.getElementById('historySelect');
-      if (!historyList.length) return;
-      sel.classList.remove('hidden');
-      sel.innerHTML = historyList.map(h =>
-        `<option value="${h.run_id}">${h.domain} (${h.overall_score}/100 • ${h.total_issues} bugs)</option>`
-      ).join('');
-    }
-
-    async function switchAudit(runId) {
-      let res = await fetch(`/api/report/${runId}`);
-      if (!res.ok) res = await fetch(`/audits/runs/${runId}/report.json`);
-      if (res.ok) {
-        reportData = await res.json();
-        document.getElementById('urlInput').value = reportData.target_url || '';
-        document.getElementById('historySelect').value = runId;
-        activePersonaIdx = 0;
-        activeStepIdx = 0;
-        selectedBugId = 1;
-        renderStudio();
-      }
-    }
-
-    async function startAudit() {
-      const url = document.getElementById('urlInput').value.trim();
-      if (!url) return alert('Please enter a website URL first.');
-      const btn = document.getElementById('runBtn');
-      btn.disabled = true;
-      btn.innerText = 'Auditing Live...';
-      document.getElementById('loadingBanner').classList.remove('hidden');
-
-      try {
-        const res = await fetch('/api/audit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url })
+        const sel = document.getElementById("historySelect");
+        sel.innerHTML = `<option value="">Saved Audits (${historyList.length})...</option>`;
+        historyList.forEach(item => {
+          const opt = document.createElement("option");
+          opt.value = item.run_id;
+          opt.textContent = `${item.domain} (${item.overall_score}/100 • ${item.total_issues} bugs)`;
+          sel.appendChild(opt);
         });
-        if (!res.ok) throw new Error('Static cloud preview mode — live browser auditing runs locally via FastAPI + Ollama.');
-        reportData = await res.json();
-        await initStudio();
-        await switchAudit(reportData.run_id);
       } catch (e) {
-        alert(e.message || 'Audit error');
+        console.warn("History unavailable:", e);
+      }
+    }
+
+    async function onSelectHistory(runId) {
+      if (!runId) return;
+      hideBanner();
+      try {
+        let res = await fetch(`/api/report/${runId}`);
+        if (!res.ok) res = await fetch(`audits/runs/${runId}/report.json`);
+        if (!res.ok) throw new Error("Report not found");
+        const report = await res.json();
+        openReport(report);
+      } catch (err) {
+        showBanner("Could not load selected audit report.", "error");
+      }
+    }
+
+    function openLatestByKeyword(keyword) {
+      const match = historyList.find(h => (h.domain + h.target_url).toLowerCase().includes(keyword.toLowerCase()));
+      if (match) {
+        document.getElementById("historySelect").value = match.run_id;
+        onSelectHistory(match.run_id);
+      } else {
+        showBanner("No saved audit found for this preset yet.", "warn");
+      }
+    }
+
+    function quickLaunch(url) {
+      document.getElementById("urlInput").value = url;
+      runLiveAudit(url);
+    }
+
+    function handleAuditSubmit(e) {
+      e.preventDefault();
+      const url = document.getElementById("urlInput").value.trim();
+      if (!url) {
+        document.getElementById("urlInput").focus();
+        showBanner("Please enter a website URL first (e.g., <strong>https://www.python.org</strong>).", "warn");
+        return;
+      }
+      runLiveAudit(url);
+    }
+
+    async function runLiveAudit(url) {
+      const btn = document.getElementById("runBtn");
+      btn.disabled = true;
+      btn.textContent = "Auditing Live...";
+      showBanner(`<span class="inline-block w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping mr-2"></span><strong>Live AI Agent Active:</strong> Launching headless Chrome &amp; Qwen2.5 across 3 personas (~12 seconds)...`, "info");
+
+      try {
+        const res = await fetch("/api/audit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: url, target_url: url })
+        });
+        if (!res.ok) throw new Error("Cloud static mode");
+        const report = await res.json();
+        await loadHistoryOnly();
+        document.getElementById("historySelect").value = report.run_id;
+        hideBanner();
+        openReport(report);
+      } catch (err) {
+        const match = historyList.find(h => url.toLowerCase().includes(h.domain.toLowerCase()));
+        if (match) {
+          showBanner(`Showing saved interactive audit for <strong>${match.domain}</strong> (live browser execution runs on local FastAPI server).`, "info");
+          document.getElementById("historySelect").value = match.run_id;
+          onSelectHistory(match.run_id);
+        } else {
+          showBanner(`<strong>Cloud Showcase Mode:</strong> Live Chrome + Ollama execution runs locally via FastAPI. Pick any saved audit from the dropdown or cards below to inspect interactive pins &amp; code patches.`, "warn");
+        }
       } finally {
         btn.disabled = false;
-        btn.innerText = 'Run Live Audit';
-        document.getElementById('loadingBanner').classList.add('hidden');
+        btn.textContent = "Run Live Audit";
       }
     }
 
-    function renderStudio() {
-      document.getElementById('emptyState').classList.add('hidden');
-      document.getElementById('workspace').classList.remove('hidden');
-      document.getElementById('exportBtn').classList.remove('hidden');
-      document.getElementById('scoreBadge').classList.remove('hidden');
-      document.getElementById('scoreBadge').classList.add('flex');
+    function openReport(report) {
+      currentReport = report;
+      activePersonaIdx = 0;
+      activeStepIdx = 0;
+      selectedBugId = null;
 
-      document.getElementById('overallScore').innerText = `${reportData.overall_score}/100`;
-      document.getElementById('totalIssues').innerText = reportData.total_issues;
+      document.getElementById("welcomeState").classList.add("hidden");
+      document.getElementById("reportWorkspace").classList.remove("hidden");
 
-      const pTabs = document.getElementById('personaTabs');
-      pTabs.innerHTML = reportData.personas.map((p, idx) => `
-        <button onclick="selectPersona(${idx})"
-          class="px-3.5 py-2 rounded-lg text-xs font-semibold border transition ${idx === activePersonaIdx
-            ? 'bg-sky-500/20 border-sky-400 text-sky-300'
-            : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'}">
-          ${p.name} (${p.viewport.width}×${p.viewport.height}) • <span class="text-emerald-400">${p.score}</span>
-        </button>
-      `).join('');
+      document.getElementById("repDomain").textContent = report.domain;
+      document.getElementById("repDate").textContent = `• ${report.audited_at || ""}`;
+      const urlEl = document.getElementById("repUrl");
+      urlEl.textContent = report.target_url;
+      urlEl.href = report.target_url;
 
-      const persona = reportData.personas[activePersonaIdx];
-      const sTabs = document.getElementById('stepTabs');
-      sTabs.innerHTML = persona.steps.map((s, idx) => `
-        <button onclick="selectStep(${idx})"
-          class="px-3 py-2 rounded-lg text-xs font-semibold border transition ${idx === activeStepIdx
-            ? 'bg-slate-800 border-slate-600 text-white'
-            : 'bg-slate-900 border-slate-800 text-slate-400'}">
-          Step ${s.step} (${s.bugs.length} bugs)
-        </button>
-      `).join('');
+      const scoreEl = document.getElementById("repScore");
+      scoreEl.textContent = `${report.overall_score}/100`;
+      scoreEl.className = `text-lg font-extrabold ${report.overall_score >= 75 ? "text-emerald-400" : report.overall_score >= 45 ? "text-amber-400" : "text-rose-400"}`;
+      document.getElementById("repIssues").textContent = report.total_issues;
 
-      const step = persona.steps[activeStepIdx];
-      document.getElementById('aiThought').innerText = step.ai_thought;
-      document.getElementById('aiAction').innerText = `Clicked "${step.clicked}"`;
-      document.getElementById('viewportLabel').innerText = `${persona.viewport.width}×${persona.viewport.height}`;
-      document.getElementById('stepScreenshot').src = `/audits/${step.annotated_image}`;
+      renderWorkspace();
+    }
 
-      const overlay = document.getElementById('pinOverlay');
-      overlay.innerHTML = step.bugs.map(b => {
-        const leftPct = Math.min(94, Math.max(1, (b.box.x / persona.viewport.width) * 100));
-        const topPct = Math.min(94, Math.max(1, (b.box.y / persona.viewport.height) * 100));
-        const active = b.id === selectedBugId;
-        return `
-          <button onclick="focusBug(${b.id})"
-            style="left:${leftPct}%; top:${topPct}%;"
-            class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full font-bold text-xs flex items-center justify-center shadow-lg transition cursor-pointer ${active
-              ? 'bg-amber-400 text-slate-950 ring-4 ring-amber-400/50 scale-125 z-20'
-              : 'bg-rose-600 text-white hover:scale-110 z-10'}">
-            ${b.id}
-          </button>
-        `;
-      }).join('');
+    function renderWorkspace() {
+      if (!currentReport || !currentReport.personas.length) return;
+      const persona = currentReport.personas[activePersonaIdx];
+      const step = persona.steps[activeStepIdx] || persona.steps[0];
 
-      const bugList = document.getElementById('bugList');
+      // Persona Tabs
+      const pTabs = document.getElementById("personaTabs");
+      pTabs.innerHTML = "";
+      currentReport.personas.forEach((p, idx) => {
+        const active = idx === activePersonaIdx;
+        const btn = document.createElement("button");
+        btn.className = `px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+          active ? "bg-sky-500/15 border-sky-400 text-sky-300" : "bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200"
+        }`;
+        btn.textContent = `${p.name} (${p.viewport.width}×${p.viewport.height}) • ${p.score}`;
+        btn.onclick = () => { activePersonaIdx = idx; activeStepIdx = 0; selectedBugId = null; renderWorkspace(); };
+        pTabs.appendChild(btn);
+      });
+
+      // Step Tabs
+      const sTabs = document.getElementById("stepTabs");
+      sTabs.innerHTML = "";
+      persona.steps.forEach((s, idx) => {
+        const active = idx === activeStepIdx;
+        const btn = document.createElement("button");
+        btn.className = `px-3 py-2 rounded-xl text-xs font-semibold border transition ${
+          active ? "bg-slate-800 border-slate-600 text-white" : "bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200"
+        }`;
+        btn.textContent = `Step ${s.step} (${s.bugs.length} bugs)`;
+        btn.onclick = () => { activeStepIdx = idx; selectedBugId = null; renderWorkspace(); };
+        sTabs.appendChild(btn);
+      });
+
+      document.getElementById("aiThought").textContent = step.ai_thought || "Inspected viewport";
+      document.getElementById("aiAction").textContent = `Clicked "${step.clicked || "None"}"`;
+      document.getElementById("vpBadge").textContent = `${persona.viewport.width}×${persona.viewport.height}`;
+      document.getElementById("stepScreenshot").src = `audits/${step.annotated_image}`;
+
+      // Pins Overlay
+      const pinsLayer = document.getElementById("pinsLayer");
+      pinsLayer.innerHTML = "";
+      const vpW = persona.viewport.width;
+      const vpH = persona.viewport.height;
+
+      step.bugs.forEach(bug => {
+        if (!bug.box) return;
+        const left = Math.max(0, Math.min(95, (bug.box.x / vpW) * 100));
+        const top = Math.max(0, Math.min(93, (bug.box.y / vpH) * 100));
+        const isSelected = selectedBugId === bug.id;
+
+        const pin = document.createElement("button");
+        pin.textContent = bug.id;
+        pin.title = `${bug.type}: ${bug.detail}`;
+        pin.style.left = `${left}%`;
+        pin.style.top = `${top}%`;
+        pin.className = `absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-[11px] font-extrabold flex items-center justify-center shadow-lg border-2 transition cursor-pointer ${
+          isSelected
+            ? "bg-amber-400 text-slate-950 border-white scale-125 z-20"
+            : "bg-rose-500 text-white border-slate-950 hover:scale-110 z-10"
+        }`;
+        pin.onclick = () => {
+          selectedBugId = bug.id;
+          renderWorkspace();
+          const card = document.getElementById(`bug-card-${bug.id}`);
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
+        pinsLayer.appendChild(pin);
+      });
+
+      // Bugs List
+      const bugsList = document.getElementById("bugsList");
+      bugsList.innerHTML = "";
       if (!step.bugs.length) {
-        bugList.innerHTML = `<div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 text-sm text-emerald-300">No UX or accessibility bugs detected on this screen!</div>`;
+        bugsList.innerHTML = `<div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 text-xs text-emerald-400">No WCAG or layout bugs detected in this step.</div>`;
         return;
       }
 
-      bugList.innerHTML = step.bugs.map(b => {
-        const isSelected = b.id === selectedBugId;
-        const sevColor = b.severity === 'High' ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-          : b.severity === 'Medium' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-          : 'bg-sky-500/20 text-sky-300 border-sky-500/40';
-        return `
-          <div id="bug-card-${b.id}" onclick="focusBug(${b.id})"
-            class="bg-slate-900 border rounded-xl p-4 cursor-pointer transition ${isSelected ? 'border-amber-400 ring-1 ring-amber-400/40' : 'border-slate-800 hover:border-slate-700'}">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center">#${b.id}</span>
-                <span class="font-bold text-sm text-white">${b.type}</span>
-              </div>
-              <span class="text-[11px] px-2 py-0.5 rounded border ${sevColor}">${b.severity}</span>
+      step.bugs.forEach(bug => {
+        const isSelected = selectedBugId === bug.id;
+        const sevColor = bug.severity === "High" ? "text-rose-400 bg-rose-500/10 border-rose-500/30"
+          : bug.severity === "Medium" ? "text-amber-300 bg-amber-500/10 border-amber-500/30"
+          : "text-sky-300 bg-sky-500/10 border-sky-500/30";
+
+        const card = document.createElement("div");
+        card.id = `bug-card-${bug.id}`;
+        card.className = `rounded-2xl border p-4 transition ${
+          isSelected ? "bg-slate-900 border-amber-400/70 shadow-lg" : "bg-slate-900/75 border-slate-800"
+        }`;
+
+        const cropHtml = bug.crop_image
+          ? `<img src="audits/${bug.crop_image}" alt="Crop" class="h-12 rounded-lg border border-slate-700 object-contain bg-slate-950" />`
+          : "";
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center">${bug.id}</span>
+              <span class="text-sm font-bold text-white">${bug.type}</span>
             </div>
-
-            <p class="text-xs text-slate-300 mb-3">${b.detail}</p>
-
-            <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 mb-3 flex items-center justify-between gap-3">
-              <div>
-                <div class="text-[10px] uppercase text-slate-500 mb-0.5">Target Selector</div>
-                <code class="text-xs text-sky-400 font-mono">${escapeHtml(b.selector)}</code>
-              </div>
-              ${b.crop_image ? `<img src="/audits/${b.crop_image}" class="max-h-12 rounded border border-rose-500/50 object-contain bg-slate-900" />` : ''}
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${sevColor}">${bug.severity}</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1.5">${bug.detail}</p>
+          <div class="flex items-center justify-between gap-2 mt-2.5 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5">
+            <code class="text-[11px] text-sky-300 truncate">${escapeHtml(bug.selector)}</code>
+            ${cropHtml}
+          </div>
+          <div class="mt-3">
+            <div class="text-[10px] uppercase tracking-wider text-rose-400 font-bold mb-1">Broken HTML</div>
+            <pre class="text-[11px] bg-slate-950 border border-slate-800 rounded-lg p-2 text-slate-300 overflow-x-auto">${escapeHtml(bug.outer_html)}</pre>
+          </div>
+          <div class="mt-2.5">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">+ Surgical Fix</span>
+              <button onclick="copyFix(this, ${bug.id})" class="text-[10px] bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 px-2 py-0.5 rounded font-semibold">Copy Fix</button>
             </div>
-
-            <div class="space-y-2 text-xs">
-              <div class="bg-rose-950/40 border border-rose-900/60 rounded-lg p-2.5">
-                <div class="text-[10px] font-bold text-rose-400 mb-1">- CURRENT BROKEN ELEMENT</div>
-                <pre class="text-rose-200 font-mono text-[11px] overflow-x-auto whitespace-pre-wrap">${escapeHtml(b.outer_html)}</pre>
-              </div>
-
-              <div class="bg-emerald-950/30 border border-emerald-800/60 rounded-lg p-2.5">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold text-emerald-400">+ SURGICAL FIX (${escapeHtml(b.fix_explanation)})</span>
-                  <button onclick="copyFix(event, ${b.id})" class="text-[11px] bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded">
-                    Copy Fix
-                  </button>
-                </div>
-                <pre id="fix-code-${b.id}" class="text-emerald-200 font-mono text-[11px] overflow-x-auto whitespace-pre-wrap">${escapeHtml(b.fixed_html)}</pre>
-              </div>
-            </div>
+            <div class="text-[11px] text-slate-300 mb-1.5">${escapeHtml(bug.fix_explanation || "")}</div>
+            <pre id="fix-code-${bug.id}" class="text-[11px] bg-slate-950 border border-emerald-500/30 rounded-lg p-2 text-emerald-300 overflow-x-auto">${escapeHtml(bug.fixed_html || "")}</pre>
           </div>
         `;
-      }).join('');
+        bugsList.appendChild(card);
+      });
+    }
+
+    function copyFix(btn, bugId) {
+      const codeEl = document.getElementById(`fix-code-${bugId}`);
+      if (!codeEl) return;
+      navigator.clipboard.writeText(codeEl.textContent);
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy Fix"; }, 1400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function exportMarkdown() {
-      if (!reportData) return;
-      let md = `# PersonaPilot UX & Accessibility Audit\n\n- **Target:** ${reportData.target_url}\n- **Overall UX Score:** ${reportData.overall_score}/100\n- **Total Issues:** ${reportData.total_issues}\n- **Audited At:** ${reportData.audited_at}\n\n`;
-      for (const p of reportData.personas) {
-        md += `## Persona: ${p.name} (${p.viewport.width}x${p.viewport.height}) — Score: ${p.score}/100\n`;
-        for (const s of p.steps) {
-          md += `### Step ${s.step}: ${s.url}\n- **AI Thought:** ${s.ai_thought}\n`;
-          for (const b of s.bugs) {
-            md += `- **[${b.severity}] ${b.type}** (\`${b.selector}\`): ${b.detail}\n  - Fix: \`${b.fixed_html.replace(/\n/g, ' ')}\`\n`;
-          }
-        }
+      if (!currentReport) return;
+      let md = `# PersonaPilot UX & Accessibility Audit — ${currentReport.domain}\n`;
+      md += `- **URL:** ${currentReport.target_url}\n- **Overall Score:** ${currentReport.overall_score}/100\n- **Total Issues:** ${currentReport.total_issues}\n\n`;
+      currentReport.personas.forEach(p => {
+        md += `## ${p.name} (${p.viewport.width}x${p.viewport.height}) — Score: ${p.score}/100\n`;
+        p.steps.forEach(s => {
+          md += `### Step ${s.step} (Clicked: ${s.clicked})\n`;
+          s.bugs.forEach(b => {
+            md += `- **[${b.severity}] ${b.type}** (\`${b.selector}\`): ${b.detail}\n  - Fix: ${b.fix_explanation}\n`;
+          });
+        });
         md += `\n`;
-      }
-      const blob = new Blob([md], { type: 'text/markdown' });
-      const a = document.createElement('a');
+      });
+      const blob = new Blob([md], { type: "text/markdown" });
+      const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `PersonaPilot_${reportData.domain}_audit.md`;
+      a.download = `${currentReport.run_id}_audit.md`;
       a.click();
     }
 
-    function selectPersona(idx) { activePersonaIdx = idx; activeStepIdx = 0; selectedBugId = 1; renderStudio(); }
-    function selectStep(idx) { activeStepIdx = idx; selectedBugId = 1; renderStudio(); }
-    function focusBug(id) {
-      selectedBugId = id;
-      renderStudio();
-      const card = document.getElementById(`bug-card-${id}`);
-      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-    function copyFix(e, id) {
-      e.stopPropagation();
-      const code = document.getElementById(`fix-code-${id}`).innerText;
-      navigator.clipboard.writeText(code);
-      e.target.innerText = 'Copied!';
-      setTimeout(() => e.target.innerText = 'Copy Fix', 1500);
-    }
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    initStudio();
+    loadHistoryOnly();
   </script>
 </body>
 </html>
+'@ | Set-Content -Path index.html -Encoding UTF8; echo "CLEAN_INDEX_READY"
