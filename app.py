@@ -5,7 +5,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel
-from studio_engine import run_studio_audit, OUTPUT_DIR, RUNS_DIR, HISTORY_FILE
+from core.engine import run_studio_audit, OUTPUT_DIR, RUNS_DIR, HISTORY_FILE
 
 os.makedirs(RUNS_DIR, exist_ok=True)
 app = FastAPI(title="PersonaPilot Studio")
