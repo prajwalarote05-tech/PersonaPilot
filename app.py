@@ -41,3 +41,35 @@ def get_run_report(run_id: str):
 @app.post("/api/audit")
 async def trigger_audit(req: AuditRequest):
     return await run_in_threadpool(run_studio_audit, req.url, 2)
+
+
+# --- Async Job Queue Endpoints ---
+from fastapi import HTTPException as _JobHTTPException
+from pydantic import BaseModel as _JobBaseModel
+from core.jobs import JobManager as _JobManager
+from api.audit import run_cloud_audit as _run_cloud_audit
+
+_job_manager = _JobManager()
+
+class _JobRequest(_JobBaseModel):
+    url: str
+
+@app.post("/api/jobs")
+def create_audit_job(req: _JobRequest):
+    try:
+        job = _job_manager.create_job(req.url)
+    except ValueError as exc:
+        raise _JobHTTPException(status_code=400, detail=str(exc))
+    _job_manager.run_async(job.job_id, _run_cloud_audit)
+    return job.to_dict()
+
+@app.get("/api/jobs")
+def list_audit_jobs():
+    return {"jobs": _job_manager.list_jobs()}
+
+@app.get("/api/jobs/{job_id}")
+def get_audit_job(job_id: str):
+    job = _job_manager.get_job(job_id)
+    if not job:
+        raise _JobHTTPException(status_code=404, detail="Job not found")
+    return job.to_dict()
