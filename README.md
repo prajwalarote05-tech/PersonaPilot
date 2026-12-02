@@ -1,24 +1,90 @@
 # PersonaPilot Studio
 
-**Autonomous Multi-Persona UX & Accessibility Debugger powered by Local LLMs (Ollama) and Playwright.**
+[![PersonaPilot CI](https://github.com/prajwalarote05-tech/PersonaPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/prajwalarote05-tech/PersonaPilot/actions/workflows/ci.yml)
 
-PersonaPilot simulates real user personas across mobile and desktop viewports, navigates live websites autonomously, pins exact broken UI/accessibility elements on screen, and generates surgical Before-vs-After HTML/CSS code patches.
+Autonomous multi-persona UX & accessibility debugger built with **Python**, **FastAPI**, **Playwright**, and local LLMs (**Ollama**), paired with a serverless DOM auditor on **Vercel**.
 
-## Key Features
-- **Multi-Persona Autonomous Navigation:** Evaluates websites as a Mobile Visitor (390x844), Accessibility User (1280x720), and Tech Evaluator (1280x720) using local qwen2.5:1.5b inference.
-- **CSP-Safe In-Browser Live HUD:** Injects a real-time floating status spinner and element badges directly inside the active browser tab during live audits.
-- **Surgical Bug Pinpointing & Code Diffs:** Detects WCAG tiny tap targets (< 24px), unlabeled controls, missing alt attributes, and horizontal mobile overflow with zoomed element crops, CSS selectors, and 1-click copyable fixes.
-- **Hybrid Local + Cloud Architecture:** Runs live browser audits locally via FastAPI + Playwright + Ollama, and seamlessly switches to static interactive audit playback on Vercel.
+**Live Cloud Demo:** https://persona-pilot-znkw.vercel.app
 
-## Tech Stack
-- **Backend & Automation:** Python, FastAPI, Uvicorn, Playwright, Pillow
-- **Local AI Engine:** Ollama (qwen2.5:1.5b structured JSON inference)
-- **Frontend:** HTML5, Vanilla JavaScript, Tailwind CSS
+---
 
-## Local Setup & Run
-1. Install Ollama and pull the model: ollama pull qwen2.5:1.5b
-2. Install dependencies: .venv\Scripts\python.exe -m pip install -r requirements.txt
-3. Start PersonaPilot Studio: .venv\Scripts\python.exe -m uvicorn app:app --reload
-4. Open http://127.0.0.1:8000 in Chrome and click Run Live Audit.
+## System Architecture
 
-Built by **Prajwal Arote** (https://github.com/prajwalarote05-tech)
+```text
+                     +---------------------------+
+                     |   PersonaPilot Studio UI  |
+                     +-------------+-------------+
+                                   |
+           +-----------------------+-----------------------+
+           |                                             |
+           v                                             v
++---------------------+                       +---------------------+
+|   Cloud Mode        |                       |   Local Worker Mode |
+|  (Vercel ASGI API)  |                       | (FastAPI + Jobs)    |
+|  api/audit.py       |                       | app.py + core/      |
++----------+----------+                       +----------+----------+
+           |                                             |
+           v                                             v
++---------------------+                       +---------------------+
+| SSRF Guard +        |                       | Thread-Safe         |
+| LiveDOMParser       |                       | JobManager Queue    |
+| (Fast DOM & WCAG)   |                       | (queued -> running  |
++---------------------+                       |  -> completed)      |
+                                              +----------+----------+
+                                                         |
+                                                         v
+                                              +---------------------+
+                                              | Playwright Browser  |
+                                              | + Local Ollama LLM  |
+                                              +---------------------+
+```
+
+### Execution Modes & Trade-Offs
+| Mode | Engine | Best For |
+| :--- | :--- | :--- |
+| **Cloud DOM Mode** (`api/audit.py`) | Serverless ASGI + `LiveDOMParser` | Instant zero-setup live URL audits on Vercel without heavy browser containers. |
+| **Local Full Mode** (`app.py`, `core/engine.py`) | FastAPI + Async `JobManager` + Playwright + Ollama | Full viewport rendering, visual captures, and local LLM reasoning. |
+
+---
+
+## Engineering Highlights
+
+* **SSRF Protection (`core/schemas.py`):** Blocks `localhost`, private/loopback/link-local IPs (`127.0.0.1`, `10.x`, `192.168.x`), `.internal`/`.local` domains, and non-HTTP(S) schemes before any outbound request.
+* **Strict Data Contracts (`core/schemas.py`):** Typed dataclasses (`AuditBug`, `PersonaStep`, `PersonaReport`, `AuditReport`) enforce consistent JSON payloads across local and cloud pipelines.
+* **Async Job Lifecycle (`core/jobs.py`):** Thread-safe `JobManager` decouples audit execution from HTTP requests (`queued` -> `running` -> `completed` / `failed`).
+* **Noise-Free DOM Parsing (`api/audit.py`):** Skips `hidden`, `aria-hidden="true"`, and `display:none` elements to avoid false positives on invisible markup.
+* **Automated Testing & CI (`tests/`, `.github/workflows/ci.yml`):** 15 `pytest` unit/regression tests covering SSRF guards, URL normalization, DOM parsing, and async job state transitions.
+
+---
+
+## API Endpoints (FastAPI)
+
+* `POST /api/jobs` — Validate URL and enqueue an async audit job (`{"url": "https://example.com"}`).
+* `GET /api/jobs/{job_id}` — Poll live job status and retrieve the completed audit report.
+* `GET /api/jobs` — List recent audit jobs.
+* `POST /api/audit` — Serverless synchronous DOM audit endpoint (Vercel).
+
+---
+
+## Quickstart
+
+### 1. Local Setup
+```bash
+git clone [https://github.com/prajwalarote05-tech/PersonaPilot.git](https://github.com/prajwalarote05-tech/PersonaPilot.git)
+cd PersonaPilot
+python -m venv .venv
+.venv/Scripts/activate
+pip install -r requirements-local.txt
+uvicorn app:app --reload
+```
+
+### 2. Run Automated Tests
+```bash
+pytest -v
+```
+
+### 3. Run with Docker
+```bash
+docker build -t personapilot .
+docker run -p 8000:8000 personapilot
+```
