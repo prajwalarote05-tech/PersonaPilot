@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PersonaPilot Studio — Autonomous UX & Accessibility Debugger</title>
+  <title>PersonaPilot Studio — Visual UX & Accessibility Debugger</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,180 +12,255 @@
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
-          colors: { bg: '#070B14', panel: '#0D1322', border: '#1E293B', accent: '#38BDF8' }
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
         }
       }
     }
   </script>
   <style>
-    body { background: radial-gradient(circle at 50% -20%, #111C38 0%, #070B14 55%); min-height: 100vh; }
-    .glass { background: rgba(13, 19, 34, 0.78); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.14); }
-    .gauge-ring { transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #070B14; }
+    body { background: #060911; color: #F1F5F9; }
+    .panel { background: #0B101D; border: 1px solid #1B2436; }
+    .hotspot { transition: all 0.18s ease; }
+    .hotspot:hover, .hotspot.active {
+      background: rgba(239, 68, 68, 0.22);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.55), 0 0 24px rgba(239, 68, 68, 0.5);
+      z-index: 30;
+    }
+    .issue-card.active { border-color: #EF4444; background: rgba(239, 68, 68, 0.06); }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #060911; }
     ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
   </style>
 </head>
-<body class="text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
-  <!-- Top Navbar -->
-  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#070B14]/85 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center font-extrabold text-slate-950 shadow-lg shadow-sky-500/20">P</div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-base tracking-tight">PersonaPilot <span class="text-sky-400">Studio</span></span>
-            <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              Cloud DOM Engine • SSRF Guard Active
-            </span>
-          </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block">Autonomous Multi-Persona UX & WCAG Accessibility Debugger</p>
-        </div>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500/30">
+
+  <!-- Top Studio Header -->
+  <header class="h-14 border-b border-slate-800/90 bg-[#080C16] px-4 flex items-center justify-between gap-3 shrink-0">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center font-extrabold text-slate-950 text-sm shrink-0">P</div>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="font-bold text-sm tracking-tight text-white truncate">PersonaPilot <span class="text-sky-400">Studio</span></span>
+        <span id="engineBadge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="engineText">Checking Engine...</span>
+        </span>
       </div>
-      <div class="flex items-center gap-2">
-        <a href="https://github.com/prajwalarote05-tech/PersonaPilot" target="_blank" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-700/80 text-slate-300 hover:text-white hover:border-slate-500 transition">GitHub Repo</a>
-      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="exportBtn" onclick="exportMarkdown()" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition">Export .MD</button>
+      <a href="https://github.com/prajwalarote05-tech/PersonaPilot" target="_blank" class="px-3 py-1.5 rounded-lg border border-slate-800 hover:border-slate-600 text-xs font-medium text-slate-300 hover:text-white transition">GitHub</a>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-    <!-- Command Bar -->
-    <section class="glass rounded-2xl p-5 sm:p-6 shadow-2xl shadow-black/40">
-      <form id="auditForm" class="flex flex-col sm:flex-row gap-3">
-        <div class="relative flex-1">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 font-mono text-xs">URL</span>
-          <input id="urlInput" type="text" required placeholder="https://example.com or github.com/user/repo"
-            class="w-full pl-12 pr-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 font-mono transition" />
-        </div>
-        <button id="runBtn" type="submit"
-          class="px-6 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 active:scale-[0.99] text-slate-950 font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition cursor-pointer disabled:opacity-60">
-          <span id="btnText">Run Live Audit</span>
-          <svg id="btnSpinner" class="hidden w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-          </svg>
-        </button>
-      </form>
+  <!-- Main Workspace Shell -->
+  <div class="flex-1 flex flex-col lg:flex-row min-h-0">
 
-      <!-- 1-Click Demo & Security Chips -->
-      <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
-        <span class="text-slate-400 mr-1">Quick Try:</span>
-        <button type="button" onclick="quickAudit('https://github.com/prajwalarote05-tech/AIRX-Touchless-Windows-Control')"
-          class="px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">AIRX Repo</button>
-        <button type="button" onclick="quickAudit('https://python.org')"
-          class="px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">Python.org</button>
-        <button type="button" onclick="quickAudit('https://news.ycombinator.com')"
-          class="px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">Hacker News</button>
-        <button type="button" onclick="quickAudit('http://127.0.0.1:8000')"
-          class="px-3 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 font-medium transition">Test SSRF Block</button>
-      </div>
-    </section>
-
-    <!-- Security / Error Banner -->
-    <section id="errorBox" class="hidden rounded-2xl border border-rose-500/40 bg-rose-950/40 p-4 flex items-start gap-3">
-      <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center font-bold shrink-0">!</div>
+    <!-- Left Sidebar: Presets & Saved Runs -->
+    <aside class="w-full lg:w-64 border-b lg:border-b-0 lg:border-r border-slate-800/90 bg-[#080C16]/70 p-4 flex flex-col gap-5 shrink-0">
       <div>
-        <h3 id="errorTitle" class="text-sm font-semibold text-rose-200">Request Blocked</h3>
-        <p id="errorMsg" class="text-xs text-rose-300/90 mt-0.5 font-mono"></p>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Live Test Targets</div>
+        <div class="grid grid-cols-2 lg:grid-cols-1 gap-1.5 text-xs">
+          <button type="button" onclick="quickAudit('https://github.com/prajwalarote05-tech/AIRX-Touchless-Windows-Control')"
+            class="text-left px-3 py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-slate-200 truncate transition">AIRX GitHub Repo</button>
+          <button type="button" onclick="quickAudit('https://python.org')"
+            class="text-left px-3 py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-slate-200 truncate transition">Python.org</button>
+          <button type="button" onclick="quickAudit('https://news.ycombinator.com')"
+            class="text-left px-3 py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-slate-200 truncate transition">Hacker News</button>
+          <button type="button" onclick="quickAudit('http://127.0.0.1:8000')"
+            class="text-left px-3 py-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 font-medium truncate transition">Test SSRF Guard</button>
+        </div>
       </div>
-    </section>
 
-    <!-- Empty State -->
-    <section id="emptyState" class="glass rounded-2xl p-10 text-center space-y-3">
-      <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-400 font-mono font-bold text-lg">&lt;/&gt;</div>
-      <h2 class="text-lg font-semibold text-white">Ready to audit any public URL</h2>
-      <p class="text-sm text-slate-400 max-w-lg mx-auto">Enter a website above or click a quick preset to run live multi-persona DOM & WCAG checks with surgical HTML/CSS fix patches.</p>
-    </section>
+      <div class="flex-1 min-h-0 flex flex-col">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Recent Browser Runs</span>
+          <button onclick="loadHistory()" class="text-[11px] text-sky-400 hover:underline">Refresh</button>
+        </div>
+        <div id="historyList" class="space-y-1.5 overflow-y-auto max-h-48 lg:max-h-none pr-1 text-xs">
+          <div class="text-slate-500 text-[11px]">No saved runs yet.</div>
+        </div>
+      </div>
+    </aside>
 
-    <!-- Report Container -->
-    <div id="reportView" class="hidden space-y-6">
-      <!-- Overview Card -->
-      <section class="glass rounded-2xl p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-        <div class="md:col-span-3 flex items-center justify-center">
-          <div class="relative w-32 h-32">
-            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="50" stroke="#1E293B" stroke-width="10" fill="none" />
-              <circle id="scoreRing" class="gauge-ring" cx="60" cy="60" r="50" stroke="#34D399" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+    <!-- Center + Right Studio Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Command Bar -->
+      <div class="border-b border-slate-800/90 bg-[#080C16]/40 px-4 sm:px-6 py-3.5">
+        <form id="auditForm" class="flex flex-col sm:flex-row gap-2.5 max-w-5xl">
+          <div class="relative flex-1 min-w-0">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[11px] font-mono text-sky-400">URL</span>
+            <input id="urlInput" type="text" required placeholder="https://example.com or any live website..."
+              class="w-full pl-12 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700/90 text-sm text-white placeholder-slate-500 font-mono focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20" />
+          </div>
+          <button id="runBtn" type="submit"
+            class="px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-sm flex items-center justify-center gap-2 shrink-0 transition cursor-pointer disabled:opacity-60">
+            <span id="btnText">Launch Browser Audit</span>
+            <svg id="btnSpinner" class="hidden w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
             </svg>
-            <div class="absolute inset-0 flex flex-col items-center justify-center">
-              <span id="overallScore" class="text-3xl font-extrabold tracking-tight">0</span>
-              <span class="text-[10px] uppercase tracking-wider text-slate-400">UX Score</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Error / SSRF Alert Banner -->
+      <div id="errorBox" class="hidden mx-4 sm:mx-6 mt-5 rounded-xl border border-rose-500/40 bg-rose-950/40 p-4 flex items-start gap-3">
+        <div class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center font-bold text-xs shrink-0">!</div>
+        <div class="min-w-0">
+          <h3 id="errorTitle" class="text-sm font-semibold text-rose-200">Request Blocked</h3>
+          <p id="errorMsg" class="text-xs text-rose-300 font-mono mt-0.5 break-all"></p>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loadingState" class="hidden flex-1 flex flex-col items-center justify-center p-10 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center">
+          <div class="w-6 h-6 border-2 border-sky-400 border-t-transparent rounded-full animate-spin"></div>
+        </div>
+        <h2 class="text-base font-semibold text-white">Running Multi-Persona Browser Session...</h2>
+        <p class="text-xs text-slate-400 max-w-md">Opening viewports (390×844 Mobile & 1280×720 Desktop), scanning live bounding boxes, and capturing annotated element crops.</p>
+      </div>
+
+      <!-- Empty Welcome State -->
+      <div id="emptyState" class="flex-1 flex flex-col items-center justify-center p-8 text-center">
+        <div class="panel rounded-2xl p-8 max-w-lg space-y-3">
+          <div class="w-11 h-11 mx-auto rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 font-mono font-bold">[ ]</div>
+          <h1 class="text-lg font-bold text-white">Visual Bounding-Box UX & WCAG Inspector</h1>
+          <p class="text-xs text-slate-400 leading-relaxed">Enter any URL above to open a real browser session, circle broken controls & layout overflows on the live page, and generate surgical HTML/CSS fixes.</p>
+        </div>
+      </div>
+
+      <!-- Active Split-Screen Studio Workspace -->
+      <div id="reportWorkspace" class="hidden flex-1 flex flex-col min-h-0">
+
+        <!-- Summary & Persona Strip -->
+        <div class="border-b border-slate-800/90 bg-[#090E1A] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="scorePill" class="px-3 py-1 rounded-lg font-mono font-extrabold text-sm bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">85/100</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span id="repDomain" class="font-bold text-sm text-white truncate"></span>
+                <span id="repIssuesCount" class="text-[11px] font-mono px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/25"></span>
+              </div>
+              <a id="repUrl" href="#" target="_blank" class="text-[11px] font-mono text-slate-400 hover:text-sky-400 truncate block max-w-md"></a>
             </div>
           </div>
+
+          <div class="flex flex-wrap items-center gap-1.5" id="personaTabs"></div>
         </div>
 
-        <div class="md:col-span-6 space-y-2">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 id="repDomain" class="text-xl font-bold text-white"></h1>
-            <span id="repTime" class="text-xs text-slate-400 font-mono"></span>
-          </div>
-          <a id="repUrl" href="#" target="_blank" class="text-xs text-sky-400 hover:underline font-mono break-all block"></a>
-          <div id="severitySummary" class="flex flex-wrap gap-2 pt-2"></div>
-        </div>
+        <!-- Split Screen: Left Viewport Screenshot | Right Issue Inspector -->
+        <div class="flex-1 grid grid-cols-1 xl:grid-cols-12 min-h-0">
 
-        <div class="md:col-span-3 flex md:flex-col gap-2 justify-end">
-          <button onclick="exportMarkdown()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white transition">Export Report (.MD)</button>
-          <button onclick="resetView()" class="px-4 py-2.5 rounded-xl bg-transparent hover:bg-slate-800/60 border border-slate-800 text-xs font-medium text-slate-400 hover:text-white transition">Clear</button>
-        </div>
-      </section>
+          <!-- LEFT: Annotated Browser Viewport -->
+          <div class="xl:col-span-7 border-b xl:border-b-0 xl:border-r border-slate-800/90 p-4 sm:p-5 flex flex-col gap-3 bg-[#05080F]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Viewport Capture</span>
+                <span id="vpBadge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-sky-300"></span>
+                <div id="stepTabs" class="flex gap-1"></div>
+              </div>
+              <button id="zoomBtn" onclick="openZoomModal()" class="hidden text-xs px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300">Expand Image</button>
+            </div>
 
-      <!-- Persona Tabs -->
-      <section class="flex flex-wrap gap-2" id="personaTabs"></section>
+            <!-- AI Action Telemetry Strip -->
+            <div class="panel rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0">Agent</span>
+                <span id="aiThought" class="text-slate-300 truncate"></span>
+              </div>
+              <span id="clickedBadge" class="text-[11px] font-mono text-emerald-300 shrink-0"></span>
+            </div>
 
-      <!-- Telemetry Bar -->
-      <section class="glass rounded-2xl p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30">AI Thought</span>
-            <p id="aiThought" class="text-sm text-slate-200"></p>
+            <!-- Interactive Screenshot + Red Box Overlays -->
+            <div id="canvasWrap" class="panel rounded-xl overflow-hidden flex items-center justify-center bg-slate-950 p-3 min-h-[340px]">
+              <div id="stageContainer" class="relative inline-block max-w-full shadow-2xl rounded-lg overflow-hidden border border-slate-800">
+                <img id="annotatedImg" src="" alt="Annotated Browser Viewport" class="block max-h-[640px] w-auto object-contain select-none" />
+                <div id="hotspotLayer" class="absolute inset-0"></div>
+              </div>
+              <div id="noImageFallback" class="hidden p-6 text-center space-y-2 max-w-md">
+                <div class="text-xs font-semibold text-amber-300">Cloud DOM Mode Active (No Headless Chrome on Serverless)</div>
+                <p class="text-xs text-slate-400">Run locally with <code class="text-sky-300">uvicorn app:app --reload</code> or Docker to see real Chrome screenshots with red bounding boxes & element crops.</p>
+              </div>
+            </div>
           </div>
-          <span id="httpBadge" class="text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/25"></span>
-        </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-800/80">
-          <div class="bg-slate-950/60 rounded-xl p-3 border border-slate-800/80">
-            <div class="text-[10px] uppercase text-slate-400">Page Title</div>
-            <div id="metaTitle" class="text-xs font-medium text-slate-100 truncate mt-1"></div>
-          </div>
-          <div class="bg-slate-950/60 rounded-xl p-3 border border-slate-800/80">
-            <div class="text-[10px] uppercase text-slate-400">Viewport</div>
-            <div id="metaViewport" class="text-xs font-mono text-sky-300 mt-1"></div>
-          </div>
-          <div class="bg-slate-950/60 rounded-xl p-3 border border-slate-800/80">
-            <div class="text-[10px] uppercase text-slate-400">Images Scanned</div>
-            <div id="metaImages" class="text-xs font-mono text-slate-100 mt-1"></div>
-          </div>
-          <div class="bg-slate-950/60 rounded-xl p-3 border border-slate-800/80">
-            <div class="text-[10px] uppercase text-slate-400">H1 Landmarks</div>
-            <div id="metaH1" class="text-xs font-mono text-slate-100 mt-1"></div>
-          </div>
-        </div>
-      </section>
+          <!-- RIGHT: Issue Inspector & Surgical Patches -->
+          <div class="xl:col-span-5 p-4 sm:p-5 flex flex-col gap-3 overflow-y-auto max-h-[calc(100vh-11rem)]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Detected Issues & Crops</span>
+              <div class="flex gap-1 text-[11px]" id="severityFilters">
+                <button onclick="setFilter('All')" data-f="All" class="f-btn px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/40 font-medium">All</button>
+                <button onclick="setFilter('High')" data-f="High" class="f-btn px-2.5 py-1 rounded-md bg-slate-900 text-slate-400 border border-slate-800">High</button>
+                <button onclick="setFilter('Medium')" data-f="Medium" class="f-btn px-2.5 py-1 rounded-md bg-slate-900 text-slate-400 border border-slate-800">Med</button>
+                <button onclick="setFilter('Low')" data-f="Low" class="f-btn px-2.5 py-1 rounded-md bg-slate-900 text-slate-400 border border-slate-800">Low</button>
+              </div>
+            </div>
 
-      <!-- Issues & Surgical Patches -->
-      <section class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">Detected Issues & Surgical Patches</h2>
-          <div class="flex gap-1.5 text-xs" id="severityFilters">
-            <button onclick="setFilter('All')" data-f="All" class="f-btn px-3 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40 font-medium">All</button>
-            <button onclick="setFilter('High')" data-f="High" class="f-btn px-3 py-1 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:text-white">High</button>
-            <button onclick="setFilter('Medium')" data-f="Medium" class="f-btn px-3 py-1 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:text-white">Medium</button>
-            <button onclick="setFilter('Low')" data-f="Low" class="f-btn px-3 py-1 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:text-white">Low</button>
+            <div id="issuesList" class="space-y-3"></div>
           </div>
         </div>
-        <div id="issuesList" class="space-y-4"></div>
-      </section>
+      </div>
     </div>
-  </main>
+  </div>
+
+  <!-- Fullscreen Screenshot Zoom Modal -->
+  <div id="zoomModal" onclick="closeZoomModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm p-6 flex items-center justify-center cursor-zoom-out">
+    <img id="zoomImg" src="" alt="Full Viewport Capture" class="max-w-full max-h-full rounded-xl border border-slate-700 shadow-2xl" />
+  </div>
 
   <script>
     let currentReport = null;
     let activePersonaIdx = 0;
+    let activeStepIdx = 0;
     let activeFilter = 'All';
+    let selectedBugId = null;
 
     const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+    async function loadHistory() {
+      const box = document.getElementById('historyList');
+      const badgeText = document.getElementById('engineText');
+      try {
+        const res = await fetch('/api/history');
+        if (!res.ok) throw new Error('cloud');
+        const items = await res.json();
+        badgeText.textContent = 'Real Chromium Engine • Live Visual Inspector';
+        if (!Array.isArray(items) || !items.length) {
+          box.innerHTML = '<div class="text-slate-500 text-[11px]">No browser runs yet. Launch an audit above.</div>';
+          return;
+        }
+        box.innerHTML = items.map(h => `
+          <button onclick="loadSavedReport('${esc(h.run_id)}')" class="w-full text-left p-2.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 transition">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-semibold text-slate-200 truncate">${esc(h.domain)}</span>
+              <span class="font-mono text-[11px] ${h.overall_score >= 80 ? 'text-emerald-400' : 'text-amber-400'}">${h.overall_score}</span>
+            </div>
+            <div class="text-[10px] text-slate-500 mt-0.5">${h.total_issues} issues • ${esc(h.audited_at || '')}</div>
+          </button>
+        `).join('');
+      } catch {
+        badgeText.textContent = 'Cloud DOM Engine • SSRF Guard Active';
+        box.innerHTML = '<div class="text-slate-500 text-[11px]">History available in Local/Docker mode.</div>';
+      }
+    }
+
+    async function loadSavedReport(runId) {
+      try {
+        const res = await fetch(`/api/report/${encodeURIComponent(runId)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        document.getElementById('errorBox').classList.add('hidden');
+        currentReport = data;
+        activePersonaIdx = 0;
+        activeStepIdx = 0;
+        activeFilter = 'All';
+        selectedBugId = null;
+        renderReport();
+      } catch {}
+    }
 
     function quickAudit(url) {
       document.getElementById('urlInput').value = url;
@@ -201,10 +276,16 @@
       const btn = document.getElementById('runBtn');
       const txt = document.getElementById('btnText');
       const spin = document.getElementById('btnSpinner');
-      const errBox = document.getElementById('errorBox');
-      errBox.classList.add('hidden');
+
+      currentReport = null;
+      document.getElementById('reportWorkspace').classList.add('hidden');
+      document.getElementById('emptyState').classList.add('hidden');
+      document.getElementById('errorBox').classList.add('hidden');
+      document.getElementById('exportBtn').classList.add('hidden');
+      document.getElementById('loadingState').classList.remove('hidden');
+
       btn.disabled = true;
-      txt.textContent = 'Auditing...';
+      txt.textContent = 'Running Browser...';
       spin.classList.remove('hidden');
 
       try {
@@ -219,67 +300,73 @@
         }
         currentReport = data;
         activePersonaIdx = 0;
+        activeStepIdx = 0;
         activeFilter = 'All';
+        selectedBugId = null;
         renderReport();
+        loadHistory();
       } catch (err) {
         const isSSRF = /blocked|local|internal|non-public|http/i.test(err.message);
         document.getElementById('errorTitle').textContent = isSSRF ? 'SSRF Security Guard Triggered' : 'Audit Failed';
         document.getElementById('errorMsg').textContent = err.message;
-        errBox.classList.remove('hidden');
+        document.getElementById('errorBox').classList.remove('hidden');
+        document.getElementById('emptyState').classList.remove('hidden');
       } finally {
+        document.getElementById('loadingState').classList.add('hidden');
         btn.disabled = false;
-        txt.textContent = 'Run Live Audit';
+        txt.textContent = 'Launch Browser Audit';
         spin.classList.add('hidden');
       }
     }
 
     function renderReport() {
       document.getElementById('emptyState').classList.add('hidden');
-      document.getElementById('reportView').classList.remove('hidden');
+      document.getElementById('reportWorkspace').classList.remove('hidden');
+      document.getElementById('exportBtn').classList.remove('hidden');
 
-      const score = currentReport.overall_score || 0;
-      const ring = document.getElementById('scoreRing');
-      const color = score >= 80 ? '#34D399' : score >= 60 ? '#FBBF24' : '#FB7185';
-      ring.style.stroke = color;
-      ring.style.strokeDashoffset = 314.16 - (314.16 * score / 100);
-      document.getElementById('overallScore').textContent = score;
-      document.getElementById('overallScore').style.color = color;
+      const sc = currentReport.overall_score || 0;
+      const pill = document.getElementById('scorePill');
+      pill.textContent = `${sc}/100`;
+      pill.className = sc >= 80
+        ? 'px-3 py-1 rounded-lg font-mono font-extrabold text-sm bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+        : sc >= 60
+        ? 'px-3 py-1 rounded-lg font-mono font-extrabold text-sm bg-amber-500/15 text-amber-300 border border-amber-500/30'
+        : 'px-3 py-1 rounded-lg font-mono font-extrabold text-sm bg-rose-500/15 text-rose-300 border border-rose-500/30';
 
       document.getElementById('repDomain').textContent = currentReport.domain;
-      document.getElementById('repTime').textContent = currentReport.audited_at || '';
-      const urlEl = document.getElementById('repUrl');
-      urlEl.textContent = currentReport.target_url;
-      urlEl.href = currentReport.target_url;
-
-      const allBugs = currentReport.personas.flatMap(p => (p.steps[0]?.bugs || []));
-      const counts = { High: 0, Medium: 0, Low: 0 };
-      allBugs.forEach(b => counts[b.severity] = (counts[b.severity] || 0) + 1);
-      document.getElementById('severitySummary').innerHTML = `
-        <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">${counts.High} High</span>
-        <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">${counts.Medium} Medium</span>
-        <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">${counts.Low} Low</span>
-      `;
+      document.getElementById('repIssuesCount').textContent = `${currentReport.total_issues} issues`;
+      const u = document.getElementById('repUrl');
+      u.textContent = currentReport.target_url;
+      u.href = currentReport.target_url;
 
       renderPersonaTabs();
-      renderPersonaDetail();
+      renderStepView();
     }
 
     function renderPersonaTabs() {
       const wrap = document.getElementById('personaTabs');
       wrap.innerHTML = currentReport.personas.map((p, idx) => {
-        const active = idx === activePersonaIdx;
-        const scColor = p.score >= 80 ? 'text-emerald-400' : p.score >= 60 ? 'text-amber-400' : 'text-rose-400';
-        return `<button onclick="selectPersona(${idx})" class="px-4 py-2.5 rounded-xl text-xs font-semibold border transition flex items-center gap-2 ${active ? 'bg-sky-500/15 border-sky-400 text-white shadow-md shadow-sky-500/10' : 'bg-slate-900/70 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'}">
+        const on = idx === activePersonaIdx;
+        const c = p.score >= 80 ? 'text-emerald-400' : p.score >= 60 ? 'text-amber-400' : 'text-rose-400';
+        return `<button onclick="selectPersona(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 ${on ? 'bg-sky-500/15 border-sky-400 text-white' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'}">
           <span>${esc(p.name)}</span>
-          <span class="font-mono ${scColor}">${p.score}</span>
+          <span class="font-mono ${c}">${p.score}</span>
         </button>`;
       }).join('');
     }
 
     function selectPersona(idx) {
       activePersonaIdx = idx;
+      activeStepIdx = 0;
+      selectedBugId = null;
       renderPersonaTabs();
-      renderPersonaDetail();
+      renderStepView();
+    }
+
+    function selectStep(idx) {
+      activeStepIdx = idx;
+      selectedBugId = null;
+      renderStepView();
     }
 
     function setFilter(f) {
@@ -287,69 +374,124 @@
       document.querySelectorAll('.f-btn').forEach(b => {
         const on = b.dataset.f === f;
         b.className = on
-          ? 'f-btn px-3 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40 font-medium'
-          : 'f-btn px-3 py-1 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:text-white';
+          ? 'f-btn px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/40 font-medium'
+          : 'f-btn px-2.5 py-1 rounded-md bg-slate-900 text-slate-400 border border-slate-800';
       });
-      renderPersonaDetail();
+      renderStepView();
     }
 
-    function renderPersonaDetail() {
-      const p = currentReport.personas[activePersonaIdx];
-      const step = p.steps[0] || { bugs: [], cloud_meta: {} };
-      const meta = step.cloud_meta || {};
+    function highlightBug(bugId) {
+      selectedBugId = bugId;
+      document.querySelectorAll('.hotspot').forEach(el => {
+        el.classList.toggle('active', Number(el.dataset.bugId) === bugId);
+      });
+      document.querySelectorAll('.issue-card').forEach(el => {
+        const match = Number(el.dataset.bugId) === bugId;
+        el.classList.toggle('active', match);
+        if (match) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    }
 
+    function renderStepView() {
+      const p = currentReport.personas[activePersonaIdx];
+      const steps = p.steps || [];
+      const step = steps[activeStepIdx] || steps[0] || { bugs: [] };
+      const vp = p.viewport || { width: 1280, height: 720 };
+
+      document.getElementById('vpBadge').textContent = `${vp.width}×${vp.height}`;
       document.getElementById('aiThought').textContent = step.ai_thought || '';
-      document.getElementById('httpBadge').textContent = `HTTP ${meta.status_code || 200} • ${meta.latency_ms || 0}ms`;
-      document.getElementById('metaTitle').textContent = meta.page_title || currentReport.domain;
-      document.getElementById('metaViewport').textContent = `${p.viewport.width}×${p.viewport.height}`;
-      document.getElementById('metaImages').textContent = meta.images_scanned ?? 0;
-      document.getElementById('metaH1').textContent = meta.h1_count ?? 0;
+      document.getElementById('clickedBadge').textContent = step.clicked ? `Action: ${step.clicked}` : '';
+
+      document.getElementById('stepTabs').innerHTML = steps.length > 1
+        ? steps.map((s, i) => `<button onclick="selectStep(${i})" class="px-2 py-0.5 rounded text-[11px] font-mono border ${i === activeStepIdx ? 'bg-sky-500/20 border-sky-400 text-sky-200' : 'bg-slate-900 border-slate-800 text-slate-400'}">Step ${s.step}</button>`).join('')
+        : '';
+
+      const stage = document.getElementById('stageContainer');
+      const fallback = document.getElementById('noImageFallback');
+      const imgEl = document.getElementById('annotatedImg');
+      const layer = document.getElementById('hotspotLayer');
+      const zoomBtn = document.getElementById('zoomBtn');
+
+      if (step.annotated_image) {
+        stage.classList.remove('hidden');
+        fallback.classList.add('hidden');
+        zoomBtn.classList.remove('hidden');
+        imgEl.src = step.annotated_image;
+        document.getElementById('zoomImg').src = step.annotated_image;
+
+        layer.innerHTML = (step.bugs || []).filter(b => b.box).map((b, idx) => {
+          const bid = b.id || (idx + 1);
+          const left = Math.max(0, (b.box.x / vp.width) * 100);
+          const top = Math.max(0, (b.box.y / vp.height) * 100);
+          const width = Math.min(100 - left, Math.max(2.5, (b.box.width / vp.width) * 100));
+          const height = Math.min(100 - top, Math.max(2.5, (b.box.height / vp.height) * 100));
+          return `<button type="button" data-bug-id="${bid}" onclick="highlightBug(${bid})"
+            title="#${bid} ${esc(b.type)} — Click to inspect"
+            style="left:${left}%;top:${top}%;width:${width}%;height:${height}%;"
+            class="hotspot absolute border-2 border-rose-500 rounded-md cursor-pointer group">
+            <span class="absolute -top-5 left-0 bg-rose-600 text-white text-[10px] font-mono font-bold px-1.5 py-0.2 rounded shadow">#${bid}</span>
+          </button>`;
+        }).join('');
+      } else {
+        stage.classList.add('hidden');
+        fallback.classList.remove('hidden');
+        zoomBtn.classList.add('hidden');
+      }
 
       const bugs = (step.bugs || []).filter(b => activeFilter === 'All' || b.severity === activeFilter);
       const list = document.getElementById('issuesList');
       if (!bugs.length) {
-        list.innerHTML = `<div class="glass rounded-2xl p-8 text-center text-sm text-emerald-300">No ${activeFilter === 'All' ? '' : activeFilter + ' '}issues detected for ${esc(p.name)}.</div>`;
+        list.innerHTML = `<div class="panel rounded-xl p-6 text-center text-xs text-emerald-300">No ${activeFilter === 'All' ? '' : activeFilter + ' '}issues in this viewport.</div>`;
         return;
       }
 
-      list.innerHTML = bugs.map((b, i) => {
+      list.innerHTML = bugs.map((b, idx) => {
+        const bid = b.id || (idx + 1);
         const badge = b.severity === 'High'
           ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
           : b.severity === 'Medium'
           ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
           : 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+        const cropHtml = b.crop_image
+          ? `<div class="rounded-lg bg-slate-950 border border-slate-800 p-2 flex flex-col items-center">
+               <span class="text-[10px] uppercase tracking-wider text-slate-400 self-start mb-1">Captured Element Crop</span>
+               <img src="${esc(b.crop_image)}" alt="Issue #${bid} Crop" class="max-h-24 rounded border border-rose-500/40 object-contain" />
+             </div>`
+          : '';
         return `
-        <article class="glass rounded-2xl p-5 space-y-4">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
+        <article data-bug-id="${bid}" onclick="highlightBug(${bid})" class="issue-card panel rounded-xl p-4 space-y-3 cursor-pointer transition hover:border-slate-600">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span class="text-xs font-mono text-slate-500">#${i + 1}</span>
-                <h3 class="text-sm font-bold text-white">${esc(b.type)}</h3>
+                <span class="px-1.5 py-0.5 rounded bg-rose-600 text-white font-mono text-[10px] font-bold">#${bid}</span>
+                <h3 class="text-xs font-bold text-white truncate">${esc(b.type)}</h3>
               </div>
               <p class="text-xs text-slate-400 mt-1">${esc(b.detail)}</p>
             </div>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${badge}">${esc(b.severity)}</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${badge}">${esc(b.severity)}</span>
           </div>
 
-          <div class="text-[11px] font-mono text-sky-300 bg-slate-950/80 px-3 py-1.5 rounded-lg border border-slate-800 inline-block">
-            Selector: ${esc(b.selector)}
+          <div class="text-[11px] font-mono text-sky-300 bg-slate-950 px-2.5 py-1 rounded border border-slate-800 truncate">
+            ${esc(b.selector)}
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-            <div class="rounded-xl bg-rose-950/20 border border-rose-500/20 p-3">
-              <div class="text-[10px] uppercase tracking-wider text-rose-300 font-semibold mb-1.5">Current Markup</div>
-              <pre class="text-xs font-mono text-rose-200/90 overflow-x-auto whitespace-pre-wrap">${esc(b.outer_html)}</pre>
+          ${cropHtml}
+
+          <div class="space-y-2">
+            <div class="rounded-lg bg-rose-950/20 border border-rose-500/20 p-2.5">
+              <div class="text-[10px] uppercase text-rose-300 font-semibold mb-1">Broken Markup</div>
+              <pre class="text-[11px] font-mono text-rose-200 overflow-x-auto whitespace-pre-wrap">${esc(b.outer_html)}</pre>
             </div>
-            <div class="rounded-xl bg-emerald-950/20 border border-emerald-500/25 p-3">
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">Recommended Patch</span>
-                <button onclick="copyPatch(this, ${JSON.stringify(b.fixed_html).replace(/"/g, '&quot;')})"
-                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 transition">Copy Patch</button>
+            <div class="rounded-lg bg-emerald-950/20 border border-emerald-500/25 p-2.5">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] uppercase text-emerald-300 font-semibold">Surgical Patch</span>
+                <button type="button" onclick="event.stopPropagation(); copyPatch(this, ${JSON.stringify(b.fixed_html).replace(/"/g, '&quot;')})"
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200">Copy Patch</button>
               </div>
-              <pre class="text-xs font-mono text-emerald-200 overflow-x-auto whitespace-pre-wrap">${esc(b.fixed_html)}</pre>
+              <pre class="text-[11px] font-mono text-emerald-200 overflow-x-auto whitespace-pre-wrap">${esc(b.fixed_html)}</pre>
             </div>
           </div>
-          <p class="text-xs text-slate-400"><span class="text-slate-200 font-medium">Why:</span> ${esc(b.fix_explanation)}</p>
+          <p class="text-[11px] text-slate-400">${esc(b.fix_explanation)}</p>
         </article>`;
       }).join('');
     }
@@ -361,21 +503,19 @@
       setTimeout(() => btn.textContent = old, 1400);
     }
 
-    function resetView() {
-      currentReport = null;
-      document.getElementById('reportView').classList.add('hidden');
-      document.getElementById('emptyState').classList.remove('hidden');
-      document.getElementById('errorBox').classList.add('hidden');
-    }
+    function openZoomModal() { document.getElementById('zoomModal').classList.remove('hidden'); }
+    function closeZoomModal() { document.getElementById('zoomModal').classList.add('hidden'); }
 
     function exportMarkdown() {
       if (!currentReport) return;
-      let md = `# PersonaPilot Audit Report — ${currentReport.domain}\n\n`;
+      let md = `# PersonaPilot Visual Audit — ${currentReport.domain}\n\n`;
       md += `- **URL:** ${currentReport.target_url}\n- **Overall Score:** ${currentReport.overall_score}/100\n- **Total Issues:** ${currentReport.total_issues}\n\n`;
       currentReport.personas.forEach(p => {
         md += `## ${p.name} (${p.score}/100)\n`;
-        (p.steps[0]?.bugs || []).forEach((b, i) => {
-          md += `### ${i + 1}. [${b.severity}] ${b.type}\n- **Selector:** \`${b.selector}\`\n- **Detail:** ${b.detail}\n- **Fix:** \`${b.fixed_html}\`\n\n`;
+        (p.steps || []).forEach(s => {
+          (s.bugs || []).forEach((b, i) => {
+            md += `### Step ${s.step} • #${i + 1} [${b.severity}] ${b.type}\n- **Selector:** \`${b.selector}\`\n- **Detail:** ${b.detail}\n- **Fix:** \`${b.fixed_html}\`\n\n`;
+          });
         });
       });
       const blob = new Blob([md], { type: 'text/markdown' });
@@ -384,6 +524,8 @@
       a.download = `personapilot-${currentReport.domain}.md`;
       a.click();
     }
+
+    loadHistory();
   </script>
 </body>
 </html>
