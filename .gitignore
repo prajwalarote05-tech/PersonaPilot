@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 experiments/
 audits/studio_report.json
+
+audits/runs/
+audits/history.json
+audits/studio_report.json
